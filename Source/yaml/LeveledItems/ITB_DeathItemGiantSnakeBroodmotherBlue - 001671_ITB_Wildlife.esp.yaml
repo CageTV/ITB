@@ -1,0 +1,9 @@
+FormKey: 001671:ITB_Wildlife.esp
+EditorID: ITB_DeathItemGiantSnakeBroodmotherBlue
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0010AA:ITB_Wildlife.esp
+    Count: 1

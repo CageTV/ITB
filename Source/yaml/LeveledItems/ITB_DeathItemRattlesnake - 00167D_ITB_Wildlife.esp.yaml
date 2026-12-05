@@ -1,0 +1,9 @@
+FormKey: 00167D:ITB_Wildlife.esp
+EditorID: ITB_DeathItemRattlesnake
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 00110A:ITB_Wildlife.esp
+    Count: 1

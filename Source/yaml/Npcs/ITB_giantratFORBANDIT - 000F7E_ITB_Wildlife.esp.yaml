@@ -27,17 +27,11 @@ Factions:
   Fluff: 0x000000
 - Faction: 0A3087:Skyrim.esm
   Fluff: 0x000000
+DeathItem: 00166F:ITB_Wildlife.esp
 Voice: 019FE5:Skyrim.esm
 Race: 0008F1:ITB_Wildlife.esp
 WornArmor: 000C8E:ITB_Wildlife.esp
 AttackRace: 0008F1:ITB_Wildlife.esp
-Items:
-- Item:
-    Item: 0010A6:ITB_Wildlife.esp
-    Count: 1
-- Item:
-    Item: 037C27:Skyrim.esm
-    Count: 1
 AIData:
   Aggression: VeryAggressive
   Confidence: Foolhardy

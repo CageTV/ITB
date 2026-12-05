@@ -1,0 +1,9 @@
+FormKey: 001678:ITB_Wildlife.esp
+EditorID: ITB_DeathItemSewerRat
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0010FF:ITB_Wildlife.esp
+    Count: 1

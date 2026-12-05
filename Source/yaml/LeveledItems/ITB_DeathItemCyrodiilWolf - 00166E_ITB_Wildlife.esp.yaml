@@ -1,0 +1,9 @@
+FormKey: 00166E:ITB_Wildlife.esp
+EditorID: ITB_DeathItemCyrodiilWolf
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 001124:ITB_Wildlife.esp
+    Count: 1

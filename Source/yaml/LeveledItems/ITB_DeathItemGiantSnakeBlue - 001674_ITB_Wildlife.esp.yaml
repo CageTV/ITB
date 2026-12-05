@@ -1,0 +1,9 @@
+FormKey: 001674:ITB_Wildlife.esp
+EditorID: ITB_DeathItemGiantSnakeBlue
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0010A9:ITB_Wildlife.esp
+    Count: 1

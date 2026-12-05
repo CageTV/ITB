@@ -1,0 +1,9 @@
+FormKey: 00166C:ITB_Wildlife.esp
+EditorID: ITB_DeathItemCrabLarge2
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 001050:ITB_Wildlife.esp
+    Count: 1

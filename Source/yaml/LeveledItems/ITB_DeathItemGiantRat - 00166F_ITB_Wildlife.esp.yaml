@@ -1,0 +1,9 @@
+FormKey: 00166F:ITB_Wildlife.esp
+EditorID: ITB_DeathItemGiantRat
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0010A6:ITB_Wildlife.esp
+    Count: 1

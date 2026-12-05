@@ -24,6 +24,7 @@ Factions:
   Fluff: 0x000000
 - Faction: 0B2849:Skyrim.esm
   Fluff: 0x000000
+DeathItem: 000E23:ITB_Wildlife.esp
 Voice: 0D78AD:Skyrim.esm
 Race: 000918:ITB_Wildlife.esp
 WornArmor: 000D10:ITB_Wildlife.esp

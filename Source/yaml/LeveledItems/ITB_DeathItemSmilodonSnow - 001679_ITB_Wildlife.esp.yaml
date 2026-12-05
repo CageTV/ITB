@@ -1,0 +1,9 @@
+FormKey: 001679:ITB_Wildlife.esp
+EditorID: ITB_DeathItemSmilodonSnow
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 001107:ITB_Wildlife.esp
+    Count: 1

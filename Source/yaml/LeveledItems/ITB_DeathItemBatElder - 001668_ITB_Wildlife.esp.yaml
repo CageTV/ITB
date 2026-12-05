@@ -1,0 +1,9 @@
+FormKey: 001668:ITB_Wildlife.esp
+EditorID: ITB_DeathItemBatElder
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 001040:ITB_Wildlife.esp
+    Count: 2

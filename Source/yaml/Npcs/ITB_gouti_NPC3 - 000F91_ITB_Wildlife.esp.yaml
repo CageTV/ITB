@@ -27,14 +27,11 @@ Factions:
   Fluff: 0x000000
 - Faction: 02E893:Skyrim.esm
   Fluff: 0x000000
+DeathItem: 001675:ITB_Wildlife.esp
 Voice: 011681:Dawnguard.esm
 Race: 0008F8:ITB_Wildlife.esp
 WornArmor: 000C92:ITB_Wildlife.esp
 AttackRace: 0008F8:ITB_Wildlife.esp
-Items:
-- Item:
-    Item: 0010AE:ITB_Wildlife.esp
-    Count: 1
 AIData:
   Confidence: Foolhardy
   EnergyLevel: 50

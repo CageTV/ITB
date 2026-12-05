@@ -1,0 +1,9 @@
+FormKey: 001677:ITB_Wildlife.esp
+EditorID: ITB_DeathItemPigeon
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0010DA:ITB_Wildlife.esp
+    Count: 1

@@ -1,0 +1,9 @@
+FormKey: 001669:ITB_Wildlife.esp
+EditorID: ITB_DeathItemPanther
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0010D2:ITB_Wildlife.esp
+    Count: 1

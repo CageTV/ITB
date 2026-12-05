@@ -1,0 +1,9 @@
+FormKey: 00167C:ITB_Wildlife.esp
+EditorID: ITB_DeathItemCobra
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 001109:ITB_Wildlife.esp
+    Count: 1

@@ -1,0 +1,9 @@
+FormKey: 00167E:ITB_Wildlife.esp
+EditorID: ITB_DeathItemViper
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 00110B:ITB_Wildlife.esp
+    Count: 1

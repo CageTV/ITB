@@ -43,6 +43,7 @@ Factions:
   Fluff: 0x000000
 - Faction: 0418EA:Skyrim.esm
   Fluff: 0x000000
+DeathItem: 001672:ITB_Wildlife.esp
 Voice: 02AFD9:Skyrim.esm
 Template: 000F87:ITB_Wildlife.esp
 Race: 0008F2:ITB_Wildlife.esp
@@ -50,10 +51,6 @@ ActorEffect:
 - 0200EB:Dragonborn.esm
 WornArmor: 000C8F:ITB_Wildlife.esp
 AttackRace: 0008F4:ITB_Wildlife.esp
-Items:
-- Item:
-    Item: 0010AD:ITB_Wildlife.esp
-    Count: 1
 AIData:
   Confidence: Foolhardy
   EnergyLevel: 50

@@ -1,0 +1,9 @@
+FormKey: 001680:ITB_Wildlife.esp
+EditorID: ITB_DeathItemSquirrel
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 001093:ITB_Wildlife.esp
+    Count: 1

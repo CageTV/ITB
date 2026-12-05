@@ -28,14 +28,11 @@ Factions:
   Fluff: 0x000000
 - Faction: 03E691:Skyrim.esm
   Fluff: 0x000000
+DeathItem: 00166E:ITB_Wildlife.esp
 Voice: 01F6A7:Skyrim.esm
 Race: 0008C7:ITB_Wildlife.esp
 WornArmor: 000C5E:ITB_Wildlife.esp
 AttackRace: 01320A:Skyrim.esm
-Items:
-- Item:
-    Item: 001124:ITB_Wildlife.esp
-    Count: 1
 AIData:
   EnergyLevel: 50
   Responsibility: NoCrime

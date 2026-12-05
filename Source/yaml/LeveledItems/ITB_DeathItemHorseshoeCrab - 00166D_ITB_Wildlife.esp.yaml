@@ -1,0 +1,9 @@
+FormKey: 00166D:ITB_Wildlife.esp
+EditorID: ITB_DeathItemHorseshoeCrab
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0010B1:ITB_Wildlife.esp
+    Count: 1

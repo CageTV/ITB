@@ -1,0 +1,9 @@
+FormKey: 00166A:ITB_Wildlife.esp
+EditorID: ITB_DeathItemMountainLion
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0010C3:ITB_Wildlife.esp
+    Count: 1

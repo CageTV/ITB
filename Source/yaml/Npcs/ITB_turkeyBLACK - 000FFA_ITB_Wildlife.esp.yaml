@@ -28,14 +28,11 @@ Factions:
   Fluff: 0x000000
 - Faction: 0B2849:Skyrim.esm
   Fluff: 0x000000
+DeathItem: 001681:ITB_Wildlife.esp
 Voice: 0D78AD:Skyrim.esm
 Race: 000918:ITB_Wildlife.esp
 WornArmor: 000D0F:ITB_Wildlife.esp
 AttackRace: 000918:ITB_Wildlife.esp
-Items:
-- Item:
-    Item: 001095:ITB_Wildlife.esp
-    Count: 1
 AIData:
   Confidence: Average
   EnergyLevel: 60

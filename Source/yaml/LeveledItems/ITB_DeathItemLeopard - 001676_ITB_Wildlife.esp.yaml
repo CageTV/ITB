@@ -1,0 +1,9 @@
+FormKey: 001676:ITB_Wildlife.esp
+EditorID: ITB_DeathItemLeopard
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 0010B9:ITB_Wildlife.esp
+    Count: 1

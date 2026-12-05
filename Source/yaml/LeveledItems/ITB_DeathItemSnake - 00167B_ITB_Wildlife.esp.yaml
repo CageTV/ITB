@@ -1,0 +1,9 @@
+FormKey: 00167B:ITB_Wildlife.esp
+EditorID: ITB_DeathItemSnake
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 001108:ITB_Wildlife.esp
+    Count: 1

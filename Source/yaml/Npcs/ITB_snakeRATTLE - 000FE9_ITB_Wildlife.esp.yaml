@@ -22,14 +22,11 @@ Factions:
   Fluff: 0x000000
 - Faction: 000013:Skyrim.esm
   Fluff: 0x000000
+DeathItem: 00167D:ITB_Wildlife.esp
 Voice: 01F152:Skyrim.esm
 Race: 000913:ITB_Wildlife.esp
 WornArmor: 000D20:ITB_Wildlife.esp
 AttackRace: 000913:ITB_Wildlife.esp
-Items:
-- Item:
-    Item: 00110A:ITB_Wildlife.esp
-    Count: 1
 AIData:
   Confidence: Foolhardy
   EnergyLevel: 100
