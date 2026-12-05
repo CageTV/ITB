@@ -121,9 +121,12 @@ namespace Birds
 		struct Pending
 		{
 			RE::ObjectRefHandle h;
-			float               ttl{ 4.0f };
+			float               ttl{ 4.0f };     // seconds until the first deletion attempt
+			float               waited{ 0.0f };  // seconds since it was queued (a bird that never becomes safe to delete is left disabled)
 		};
 		std::vector<Pending>             g_pendingDelete;
+		std::vector<RE::ObjectRefHandle> g_pool;  // retired birds, disabled and kept for reuse (never deleted)
+		constexpr std::size_t            kPoolMax = 24;
 		int                              g_diagLines{ 0 };
 		int                              g_rejectLogged{ 0 };
 		int                              g_landLogs{ 0 };
@@ -410,7 +413,34 @@ namespace Birds
 				return;
 			}
 			a_ref->Disable();
-			g_pendingDelete.push_back({ a_ref->GetHandle(), 4.0f });  // deleted a few seconds later: the movement code may still be using it
+#ifndef ITB_LEGACY
+			// Parked, not deleted: the movement controller of the engine keeps a raw pointer to an actor on a job thread, and a deleted bird
+			// crashed it three times (2026-11-20, 2026-11-28, 2026-12-05 twice). A parked bird is reused by the next spawn of its species.
+			if (g_pool.size() < kPoolMax) {
+				g_pool.push_back(a_ref->GetHandle());
+				return;
+			}
+#endif
+			g_pendingDelete.push_back({ a_ref->GetHandle(), 4.0f });  // pool full: deleted later, and only when SafeToDelete says so
+		}
+
+		// A parked bird of this base form that can be put back to work: same worldspace as the player, its cell loaded, not dead.
+		RE::TESObjectREFR* TakeParked(RE::FormID a_base, RE::TESWorldSpace* a_world, RE::ObjectRefHandle& a_handle)
+		{
+			for (auto it = g_pool.begin(); it != g_pool.end();) {
+				auto r = it->get();
+				if (!r || r->IsDeleted() || !r->GetBaseObject() || (r->As<RE::Actor>() && r->As<RE::Actor>()->IsDead())) {
+					it = g_pool.erase(it);
+					continue;
+				}
+				if (r->GetBaseObject()->GetFormID() == a_base && r->IsDisabled() && r->GetParentCell() && r->GetWorldspace() == a_world) {
+					a_handle = *it;
+					g_pool.erase(it);
+					return r.get();
+				}
+				++it;
+			}
+			return nullptr;
 		}
 
 		std::set<RE::FormID> g_queued;  // birds already queued for deletion (a corpse is queued once)
@@ -489,18 +519,72 @@ namespace Birds
 			});
 		}
 
+		// A bird may be deleted only when nothing in the engine can still be using it: it is disabled, its 3D is gone and its actor is no
+		// longer in the high or middle-high AI process (the movement controller lives there and runs on a job thread).
+		// Run 8 (2026-11-28 22:12): "Dove" was kDeleted with no cell while MovementControllerNPC still pointed at it -> access violation.
+		bool SafeToDelete(RE::TESObjectREFR* a_ref, const char*& a_why)
+		{
+			if (!a_ref->IsDisabled()) {
+				a_why = "still enabled";
+				return false;
+			}
+			if (a_ref->Is3DLoaded()) {
+				a_why = "3D still loaded";
+				return false;
+			}
+			if (auto* actor = a_ref->As<RE::Actor>()) {
+				auto* proc = actor->GetActorRuntimeData().currentProcess;
+				if (proc && (proc->InHighProcess() || proc->InMiddleHighProcess())) {
+					a_why = "still in the high AI process";
+					return false;
+				}
+			}
+			return true;
+		}
+
+		// Deletes queued birds, one at a time and only when it is safe (see SafeToDelete). A dead bird is disabled first. A bird that is not
+		// safe within two minutes is left disabled: a few disabled actors in the save are harmless, a crash is not.
 		void FlushPending(float a_dt)
 		{
+			static float s_sinceDelete = 100.0f;
+			s_sinceDelete += a_dt;
 			for (auto it = g_pendingDelete.begin(); it != g_pendingDelete.end();) {
 				it->ttl -= a_dt;
-				if (it->ttl <= 0.0f) {
-					if (auto r = it->h.get()) {
-						r->SetDelete(true);
-					}
-					it = g_pendingDelete.erase(it);
-				} else {
+				it->waited += a_dt;
+				if (it->ttl > 0.0f) {
 					++it;
+					continue;
 				}
+				auto r = it->h.get();
+				if (!r || r->IsDeleted()) {
+					it = g_pendingDelete.erase(it);
+					continue;
+				}
+				if (!r->IsDisabled()) {
+					r->Disable();  // a corpse that has stayed long enough: hide it first, delete it a few seconds later
+					it->ttl = 4.0f;
+					++it;
+					continue;
+				}
+				const char* why = "";
+				if (s_sinceDelete < 3.0f) {
+					++it;  // at most one deletion every 3 s: many at once crashed the movement code (2026-11-20)
+					continue;
+				}
+				if (!SafeToDelete(r.get(), why)) {
+					if (it->waited > 120.0f) {
+						SKSE::log::warn("birds: {:X} was never safe to delete ({}), left disabled", r->GetFormID(), why);
+						it = g_pendingDelete.erase(it);
+					} else {
+						it->ttl = 1.0f;
+						++it;
+					}
+					continue;
+				}
+				SKSE::log::info("birds: deleting {:X} (queued {:.0f} s ago)", r->GetFormID(), it->waited);
+				r->SetDelete(true);
+				s_sinceDelete = 0.0f;
+				it = g_pendingDelete.erase(it);
 			}
 		}
 
@@ -713,7 +797,17 @@ namespace Birds
 					return false;
 				}
 				const RE::NiPoint3 rot{ 0.0f, 0.0f, Rand(0.0f, 6.2831f) };
-				auto               handle = RE::TESDataHandler::GetSingleton()->CreateReferenceAtLocation(base, perch.pos, rot, a_player->GetParentCell(),
+				RE::ObjectRefHandle handle;
+				bool                reused = false;
+#ifndef ITB_LEGACY
+				if (auto* parked = TakeParked(base->GetFormID(), a_player->GetWorldspace(), handle)) {
+					parked->Enable(false);
+					FaceAndPlace(parked, perch.pos, { perch.pos.x + std::sin(rot.z), perch.pos.y + std::cos(rot.z), perch.pos.z });
+					reused = true;
+				}
+#endif
+				if (!reused)
+				handle = RE::TESDataHandler::GetSingleton()->CreateReferenceAtLocation(base, perch.pos, rot, a_player->GetParentCell(),
 					a_player->GetWorldspace(), nullptr, nullptr, RE::ObjectRefHandle(), false, true);
 				auto               ref = handle.get();
 				if (!ref) {
@@ -740,7 +834,7 @@ namespace Birds
 				}
 				b.idleTimer = Rand(0.5f, 3.0f);
 				g_birds.push_back(b);
-				SKSE::log::info("birds: spawned {} {:08X} on a {} at {:.0f},{:.0f},{:.0f} ({:.0f} away), {} birds", sp.id, ref->GetFormID(), KindName(perch.kind),
+				SKSE::log::info("birds: {} {} {:08X} on a {} at {:.0f},{:.0f},{:.0f} ({:.0f} away), {} birds", reused ? "reused" : "spawned", sp.id, ref->GetFormID(), KindName(perch.kind),
 					perch.pos.x, perch.pos.y, perch.pos.z, d, g_birds.size());
 				return true;
 			}
@@ -866,6 +960,48 @@ namespace Birds
 				++g_flightLogs;
 				SKSE::log::info("birds: flight {:08X} ({}): {:.0f} units to {:.0f},{:.0f},{:.0f}{}, first leg {:.1f}s, total {:.1f}s, {}", a_ref->GetFormID(), sp.id, dist, dest.x, dest.y, dest.z,
 					a_b.leaving ? " (flying off)" : "", a_b.t1, a_b.dur, a_b.manual ? "MANUAL (SetPosition)" : (dispatched ? "SplineTranslateTo dispatched" : "SplineTranslateTo NOT dispatched"));
+			}
+		}
+
+		// Diagnostic (2026-11-29): the birds used to be in PreyFaction/ChickenFaction, so predators and hostile NPCs could start combat against
+		// them (both bird crashes of 2026-11-28 had a fight going: CombatPathingRequest, a Silver Hand NPC). The factions are gone from the
+		// plugin; this logs any actor that still targets a bird, and any bird that is in combat, so the next test log shows whether the cause is
+		// really gone. Prefix "birds: COMBAT". Reads only, touches nothing; capped at 60 lines.
+		void LogBirdCombat()
+		{
+			static int s_lines = 0;
+			if (s_lines >= 60) {
+				return;
+			}
+			auto* lists = RE::ProcessLists::GetSingleton();
+			if (!lists) {
+				return;
+			}
+			auto isBird = [](RE::FormID a_id) {
+				for (const auto& b : g_birds) {
+					if (const auto r = b.ref.get(); r && r->GetFormID() == a_id) {
+						return true;
+					}
+				}
+				return false;
+			};
+			for (auto& h : lists->highActorHandles) {
+				auto actor = h.get();
+				if (!actor || actor->IsDead()) {
+					continue;
+				}
+				const auto tgtHandle = actor->GetActorRuntimeData().currentCombatTarget;
+				const bool selfIsBird = isBird(actor->GetFormID());
+				if (selfIsBird && actor->IsInCombat()) {
+					SKSE::log::info("birds: COMBAT bird {:08X} is itself in combat (target {:08X})", actor->GetFormID(), tgtHandle.get() ? tgtHandle.get()->GetFormID() : 0u);
+					if (++s_lines >= 60) return;
+				}
+				if (auto tgt = tgtHandle.get(); tgt && isBird(tgt->GetFormID())) {
+					const auto* base = actor->GetActorBase();
+					SKSE::log::info("birds: COMBAT {:08X} \"{}\" targets bird {:08X}, {:.0f} units apart", actor->GetFormID(), base ? base->GetName() : "?", tgt->GetFormID(),
+						actor->GetPosition().GetDistance(tgt->GetPosition()));
+					if (++s_lines >= 60) return;
+				}
 			}
 		}
 
@@ -1120,20 +1256,29 @@ namespace Birds
 			auto* player = RE::PlayerCharacter::GetSingleton();
 			auto* cal = RE::Calendar::GetSingleton();
 			auto* ui = RE::UI::GetSingleton();
-			if (!player || !cal || !player->Is3DLoaded() || !player->GetParentCell() || (ui && ui->GameIsPaused())) {
+			if (!player || !cal) {
+				return;
+			}
+			if (!player->Is3DLoaded() || !player->GetParentCell()) {
+				g_sinceLoad = 0.0f;  // a loading screen: the world has to settle again before anything is touched
+				return;
+			}
+			if (ui && ui->GameIsPaused()) {
 				return;
 			}
 			auto* cell = player->GetParentCell();
 			if (cell->IsInteriorCell() || !player->GetWorldspace()) {
-				// indoors (or in a cell change): touch nothing. Removing actors while the exterior unloads crashed the movement code (2026-11-20).
+				// indoors (or in a cell change): touch nothing, and start the settle clock again, so that stepping back outside waits as long as a
+				// game load does. Removing actors while the exterior loads or unloads crashed the movement code (2026-11-20, 2026-11-28 22:12).
 				g_lastCell = 0;
+				g_sinceLoad = 0.0f;
 				return;
 			}
-			FlushPending(a_dt);
 			g_sinceLoad += a_dt;
 			if (g_sinceLoad < 25.0f) {
 				return;
 			}
+			FlushPending(a_dt);
 			const float hour = cal->GetHour();
 			const bool  night = !(hour >= g_cfg.dayStart && hour < g_cfg.dayEnd);
 
@@ -1148,6 +1293,12 @@ namespace Birds
 				SweepOrphans(player);
 			}
 			UpdateBirds(player, a_dt, night);
+			static float s_sinceCombatLog = 0.0f;
+			s_sinceCombatLog += a_dt;
+			if (s_sinceCombatLog >= 2.0f) {
+				s_sinceCombatLog = 0.0f;
+				LogBirdCombat();
+			}
 			if (!night && static_cast<int>(g_birds.size()) < g_cfg.maxBirds && g_sinceSpawn >= g_cfg.spawnEverySeconds) {
 				g_sinceSpawn = 0.0f;
 				Spawn(player, night);
@@ -1181,6 +1332,7 @@ namespace Birds
 			g_perches.clear();
 			g_queued.clear();
 			g_pendingDelete.clear();
+			g_pool.clear();
 			g_curSeq.clear();
 			g_lastCell = 0;
 			g_sinceLoad = 0.0f;
