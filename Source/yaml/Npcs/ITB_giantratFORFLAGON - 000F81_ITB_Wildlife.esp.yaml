@@ -137,8 +137,6 @@ NAM5: 255
 Height: 1
 Weight: 1
 SoundLevel: Normal
-Sound:
-  MutagenObjectType: NpcInheritSound
 DefaultPackageList: 0EB249:Skyrim.esm
 TextureLighting: '#00808080'
 MajorFlags:

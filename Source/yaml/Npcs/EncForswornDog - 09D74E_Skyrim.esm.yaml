@@ -26,13 +26,13 @@ Configuration:
   - Script
   - AttackData
 Factions:
+- Faction: 00084B:ITB_Wildlife.esp
+  Fluff: 0x000000
 - Faction: 000013:Skyrim.esm
   Fluff: 0x000000
 - Faction: 043596:Skyrim.esm
   Fluff: 0x000000
 - Faction: 0E0CD8:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 00084B:ITB_Wildlife.esp
   Fluff: 0x000000
 DeathItem: 03AD7D:Skyrim.esm
 Voice: 01F180:Skyrim.esm

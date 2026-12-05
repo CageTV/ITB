@@ -26,10 +26,10 @@ WornArmor: 08650E:Skyrim.esm
 AttackRace: 0131FD:Skyrim.esm
 AIData:
   EnergyLevel: 50
-  AggroRadiusBehavior: True
-  Attack: 900
   Responsibility: NoCrime
+  AggroRadiusBehavior: True
   Unused: 118
+  Attack: 900
 Keywords:
 - 026110:Skyrim.esm
 Class: 10F71E:Skyrim.esm

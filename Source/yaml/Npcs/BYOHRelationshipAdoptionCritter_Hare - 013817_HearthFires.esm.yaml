@@ -34,15 +34,15 @@ Configuration:
   - AttackData
   - Keywords
 Factions:
+- Faction: 00084B:ITB_Wildlife.esp
+  Fluff: 0x000000
+- Faction: 00084D:ITB_Wildlife.esp
+  Fluff: 0x000000
 - Faction: 02E894:Skyrim.esm
   Fluff: 0x000000
 - Faction: 0A3087:Skyrim.esm
   Fluff: 0x000000
 - Faction: 0F1ABC:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 00084B:ITB_Wildlife.esp
-  Fluff: 0x000000
-- Faction: 00084D:ITB_Wildlife.esp
   Fluff: 0x000000
 DeathItem: 09A772:Skyrim.esm
 Voice: 0D78AD:Skyrim.esm

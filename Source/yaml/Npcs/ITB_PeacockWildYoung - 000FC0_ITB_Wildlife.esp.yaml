@@ -1,5 +1,9 @@
 FormKey: 000FC0:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_PeacockWildYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -5, -9, 0
   Second: 5, 9, 19
@@ -25,7 +29,6 @@ Factions:
 DeathItem: 000E1E:ITB_Wildlife.esp
 Voice: 00105D:ITB_Wildlife.esp
 Race: 0008FF:ITB_Wildlife.esp
-Height: 0.55
 WornArmor: 000C9C:ITB_Wildlife.esp
 AttackRace: 06DC99:Skyrim.esm
 Items:
@@ -33,10 +36,8 @@ Items:
     Item: 0010D3:ITB_Wildlife.esp
     Count: 1
 AIData:
-  Confidence: Cowardly
   EnergyLevel: 60
   Responsibility: NoCrime
-  Assistance: HelpsNobody
 Packages:
 - 0009B4:ITB_Wildlife.esp
 - 10F7A5:Skyrim.esm
@@ -125,10 +126,9 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 0A919F:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 1
 SoundLevel: VeryLoud
-Sound:
-  MutagenObjectType: NpcInheritSound
 DefaultPackageList: 10D483:Skyrim.esm
 TextureLighting: '#00808080'
 MajorFlags:

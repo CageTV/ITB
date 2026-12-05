@@ -42,8 +42,6 @@ AcousticSpace: 04075D:Skyrim.esm
 EncounterZone: 003580:Dawnguard.esm
 Music: 00EEB9:Dawnguard.esm
 ImageSpace: 019964:Dawnguard.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 001169:ITB_Wildlife.esp
@@ -129,7 +127,7 @@ Temporary:
   - Reference: 001173:ITB_Wildlife.esp
   Placement:
     Position: -2707.325, -704.265, 6841.677
-    Rotation: 0, 0, 3.0000
+    Rotation: 0, 0, 3
 - MutagenObjectType: PlacedNpc
   FormKey: 001178:ITB_Wildlife.esp
   Base: 000E51:ITB_Wildlife.esp
@@ -137,4 +135,6 @@ Temporary:
   - Reference: 001176:ITB_Wildlife.esp
   Placement:
     Position: -6497.713, 209.355, 6850.996
-    Rotation: 0, 0, 5.0000
+    Rotation: 0, 0, 5
+MajorFlags:
+- 0x40000

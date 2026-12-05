@@ -29,12 +29,6 @@ Unknown3: 0x000000
 PackageTemplate: 03EAB8:Skyrim.esm
 DataInputVersion: 29
 Data:
-- Key: 24
-  Value:
-    MutagenObjectType: PackageDataTarget
-    Type: SingleRef
-    Target:
-      MutagenObjectType: PackageTargetLinkedReference
 - Key: 3
   Value:
     MutagenObjectType: PackageDataFloat
@@ -47,6 +41,12 @@ Data:
   Value:
     MutagenObjectType: PackageDataFloat
     Data: 500
+- Key: 24
+  Value:
+    MutagenObjectType: PackageDataTarget
+    Type: SingleRef
+    Target:
+      MutagenObjectType: PackageTargetLinkedReference
 - Key: 26
   Value:
     MutagenObjectType: PackageDataLocation

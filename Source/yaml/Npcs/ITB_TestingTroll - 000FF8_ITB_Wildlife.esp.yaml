@@ -21,9 +21,9 @@ DeathItem: 03AD9C:Skyrim.esm
 Voice: 01F289:Skyrim.esm
 Race: 013205:Skyrim.esm
 ActorEffect:
+- 000BA2:ITB_Wildlife.esp
 - 000BA5:ITB_Wildlife.esp
 - 000BB0:ITB_Wildlife.esp
-- 000BA2:ITB_Wildlife.esp
 WornArmor: 016EE4:Skyrim.esm
 AttackRace: 013205:Skyrim.esm
 AIData:

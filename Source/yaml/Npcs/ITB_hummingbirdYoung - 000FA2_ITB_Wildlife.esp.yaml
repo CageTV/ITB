@@ -1,5 +1,9 @@
 FormKey: 000FA2:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_hummingbirdYoung
+SkyrimMajorRecordFlags:
+- Compressed
 VirtualMachineAdapter:
   Scripts:
   - Name: DLC2HMDaedraDeathScript
@@ -29,7 +33,6 @@ Factions:
   Fluff: 0x000000
 Voice: 0D78AD:Skyrim.esm
 Race: 0008F9:ITB_Wildlife.esp
-Height: 0.55
 WornArmor: 000C95:ITB_Wildlife.esp
 Items:
 - Item:
@@ -38,6 +41,8 @@ Items:
 AIData:
   EnergyLevel: 50
   Responsibility: NoCrime
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 017008:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -122,12 +127,9 @@ PlayerSkills:
   Stamina: 100
   GearedUpWeapons: 1
 NAM5: 255
+Height: 0.55
 Weight: 50
 SoundLevel: Normal
-Sound:
-  MutagenObjectType: NpcInheritSound
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 10D483:Skyrim.esm
 TextureLighting: '#00000000'
 MajorFlags:

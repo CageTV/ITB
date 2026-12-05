@@ -92,20 +92,12 @@ Conditions:
   ComparisonValue: 1
 DataInputVersion: 7
 Data:
-- Key: 7
+- Key: 0
   Value:
-    MutagenObjectType: PackageDataTarget
-    Name: Flee From Target
-    Flags:
-    - Public
-    Target:
-      MutagenObjectType: PackageTargetSelf
-- Key: 6
-  Value:
-    MutagenObjectType: PackageDataObjectList
-    Name: Flee From Target(s) Object List
+    MutagenObjectType: PackageDataBool
+    Name: Flee From?
     Flags: []
-    Data: 1000
+    Data: True
 - Key: 1
   Value:
     MutagenObjectType: PackageDataFloat
@@ -113,12 +105,6 @@ Data:
     Flags:
     - Public
     Data: 5000
-- Key: 0
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: Flee From?
-    Flags: []
-    Data: True
 - Key: 3
   Value:
     MutagenObjectType: PackageDataLocation
@@ -135,6 +121,20 @@ Data:
     Name: Avoid-node Radius
     Flags: []
     Data: 512
+- Key: 6
+  Value:
+    MutagenObjectType: PackageDataObjectList
+    Name: Flee From Target(s) Object List
+    Flags: []
+    Data: 1000
+- Key: 7
+  Value:
+    MutagenObjectType: PackageDataTarget
+    Name: Flee From Target
+    Flags:
+    - Public
+    Target:
+      MutagenObjectType: PackageTargetSelf
 - Key: 10
   Value:
     MutagenObjectType: PackageDataLocation

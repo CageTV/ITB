@@ -37,6 +37,12 @@ Data:
     Target:
       MutagenObjectType: PackageTargetObjectID
       Reference: 02E894:Skyrim.esm
+- Key: 2
+  Value:
+    MutagenObjectType: PackageDataObjectList
+    Name: Find Results
+    Flags: []
+    Data: 512
 - Key: 4
   Value:
     MutagenObjectType: PackageDataInt
@@ -44,12 +50,6 @@ Data:
     Flags:
     - Public
     Data: 1
-- Key: 2
-  Value:
-    MutagenObjectType: PackageDataObjectList
-    Name: Find Results
-    Flags: []
-    Data: 512
 - Key: 6
   Value:
     MutagenObjectType: PackageDataBool

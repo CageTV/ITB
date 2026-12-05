@@ -1,5 +1,9 @@
 FormKey: 000E8C:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_cyrodiilwolfYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -11, -41, 0
   Second: 11, 41, 43
@@ -13,8 +17,8 @@ Configuration:
   CalcMinLevel: 2
   CalcMaxLevel: 3
   SpeedMultiplier: 100
-  HealthOffset: -40
   DispositionBase: 35
+  HealthOffset: -40
 Factions:
 - Faction: 000013:Skyrim.esm
   Fluff: 0x000000
@@ -26,7 +30,6 @@ Factions:
   Fluff: 0x000000
 Voice: 01F6A7:Skyrim.esm
 Race: 0008C7:ITB_Wildlife.esp
-Height: 0.55
 WornArmor: 000C5E:ITB_Wildlife.esp
 AttackRace: 01320A:Skyrim.esm
 Items:
@@ -34,12 +37,11 @@ Items:
     Item: 001124:ITB_Wildlife.esp
     Count: 1
 AIData:
-  Aggression: Unaggressive
-  Confidence: Cowardly
   EnergyLevel: 50
   Responsibility: NoCrime
-  Assistance: HelpsNobody
   Unused: 69
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 0131E6:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -124,13 +126,12 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 057BE8:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 50
 SoundLevel: Normal
 Sound:
   MutagenObjectType: NpcInheritSound
   InheritsSoundsFrom: 0A85C7:Skyrim.esm
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 095F47:Skyrim.esm
 TextureLighting: '#00808080'
 MajorFlags:

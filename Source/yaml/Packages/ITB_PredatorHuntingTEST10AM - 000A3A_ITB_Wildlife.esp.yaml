@@ -48,6 +48,12 @@ Data:
     Target:
       MutagenObjectType: PackageTargetObjectID
       Reference: 02E894:Skyrim.esm
+- Key: 2
+  Value:
+    MutagenObjectType: PackageDataObjectList
+    Name: Prey Results
+    Flags: []
+    Data: 5000
 - Key: 4
   Value:
     MutagenObjectType: PackageDataInt
@@ -55,12 +61,6 @@ Data:
     Flags:
     - Public
     Data: 1
-- Key: 2
-  Value:
-    MutagenObjectType: PackageDataObjectList
-    Name: Prey Results
-    Flags: []
-    Data: 5000
 - Key: 6
   Value:
     MutagenObjectType: PackageDataBool
@@ -105,13 +105,6 @@ Data:
     MutagenObjectType: PackageDataBool
     Name: AllowHorseWander
     Flags: []
-- Key: 24
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: StopMovement
-    Flags:
-    - Public
-    Data: True
 - Key: 21
   Value:
     MutagenObjectType: PackageDataBool
@@ -133,6 +126,13 @@ Data:
     Flags:
     - Public
     Data: 10
+- Key: 24
+  Value:
+    MutagenObjectType: PackageDataBool
+    Name: StopMovement
+    Flags:
+    - Public
+    Data: True
 - Key: 26
   Value:
     MutagenObjectType: PackageDataFloat

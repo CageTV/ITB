@@ -9,6 +9,7 @@ SkyrimMajorRecordFlags:
 - CantWait
 Name:
   TargetLanguage: English
+  Value: ''
 Flags:
 - IsInteriorCell
 - HasWater
@@ -51,9 +52,6 @@ AcousticSpace: 04075D:Skyrim.esm
 EncounterZone: 0F94A6:Skyrim.esm
 Music: 05615B:Skyrim.esm
 ImageSpace: 0B7ED9:Skyrim.esm
-MajorFlags:
-- 0x40000
-- CantWait
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 001319:ITB_Wildlife.esp
@@ -154,24 +152,24 @@ Temporary:
   LinkedReferences:
   - Reference: 001321:ITB_Wildlife.esp
   Placement:
-    Position: 765.518, 4490.212, -120.000
-    Rotation: 0, 0, 3.0000
+    Position: 765.518, 4490.212, -120
+    Rotation: 0, 0, 3
 - MutagenObjectType: PlacedNpc
   FormKey: 00132B:ITB_Wildlife.esp
   Base: 000FCA:ITB_Wildlife.esp
   LinkedReferences:
   - Reference: 001323:ITB_Wildlife.esp
   Placement:
-    Position: -224.020, 1642.996, -762.055
-    Rotation: 0, 0, 5.0000
+    Position: -224.02, 1642.996, -762.055
+    Rotation: 0, 0, 5
 - MutagenObjectType: PlacedNpc
   FormKey: 00132C:ITB_Wildlife.esp
   Base: 000FCA:ITB_Wildlife.esp
   LinkedReferences:
   - Reference: 001325:ITB_Wildlife.esp
   Placement:
-    Position: -3106.377, 959.399, -1036.020
-    Rotation: 0, 0, 7.0000
+    Position: -3106.377, 959.399, -1036.02
+    Rotation: 0, 0, 7
 - MutagenObjectType: PlacedNpc
   FormKey: 00132D:ITB_Wildlife.esp
   Base: 000FF1:ITB_Wildlife.esp
@@ -179,7 +177,7 @@ Temporary:
   - Reference: 001327:ITB_Wildlife.esp
   Placement:
     Position: -4115.372, 900.305, -1037.988
-    Rotation: 0, 0, 9.0000
+    Rotation: 0, 0, 9
 - MutagenObjectType: PlacedNpc
   FormKey: 00132E:ITB_Wildlife.esp
   Base: 000F67:ITB_Wildlife.esp
@@ -187,4 +185,7 @@ Temporary:
   - Reference: 001329:ITB_Wildlife.esp
   Placement:
     Position: -1215.415, -5602.521, -1320.417
-    Rotation: 0, 0, 11.0000
+    Rotation: 0, 0, 11
+MajorFlags:
+- 0x40000
+- CantWait

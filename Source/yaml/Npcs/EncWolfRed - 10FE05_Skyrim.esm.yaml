@@ -27,13 +27,13 @@ Configuration:
   - AttackData
   - Keywords
 Factions:
-- Faction: 03E093:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 03E691:Skyrim.esm
-  Fluff: 0x000000
 - Faction: 00084A:ITB_Wildlife.esp
   Fluff: 0x000000
 - Faction: 00086C:ITB_Wildlife.esp
+  Fluff: 0x000000
+- Faction: 03E093:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 03E691:Skyrim.esm
   Fluff: 0x000000
 DeathItem: 03AD9E:Skyrim.esm
 Voice: 01F6A7:Skyrim.esm

@@ -59,54 +59,54 @@ Regions:
 - 0EF716:Skyrim.esm
 - 0C5859:Skyrim.esm
 Location: 018E38:Skyrim.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 0014AE:ITB_Wildlife.esp
   Base: 0A91A0:Skyrim.esm
   Placement:
-    Position: -73988.143, 97242.022, -11499.071
+    Position: -73988.14, 97242.02, -11499.071
     Rotation: 0, 0, 1.4103
 - MutagenObjectType: PlacedNpc
   FormKey: 0014AF:ITB_Wildlife.esp
   Base: 023A90:Skyrim.esm
   Placement:
-    Position: -74001.350, 97334.072, -11499.071
+    Position: -74001.35, 97334.07, -11499.071
     Rotation: 0, 0, 1.4999
 - MutagenObjectType: PlacedNpc
   FormKey: 0014B0:ITB_Wildlife.esp
   Base: 023A90:Skyrim.esm
   Placement:
-    Position: -74252.526, 97352.657, -11499.071
-    Rotation: 0, 0, 2.1810
+    Position: -74252.52, 97352.66, -11499.071
+    Rotation: 0, 0, 2.181
 - MutagenObjectType: PlacedNpc
   FormKey: 0014B1:ITB_Wildlife.esp
   Base: 000FFA:ITB_Wildlife.esp
   Placement:
-    Position: -74239.312, 96983.126, -11499.071
+    Position: -74239.31, 96983.125, -11499.071
     Rotation: 0, 0, 3.3324
 - MutagenObjectType: PlacedNpc
   FormKey: 0014B2:ITB_Wildlife.esp
   Base: 000FFA:ITB_Wildlife.esp
   Placement:
-    Position: -74229.082, 96792.997, -11499.071
+    Position: -74229.08, 96793, -11499.071
     Rotation: 0, 0, 3.9865
 - MutagenObjectType: PlacedNpc
   FormKey: 0014B3:ITB_Wildlife.esp
   Base: 000FFA:ITB_Wildlife.esp
   Placement:
-    Position: -74226.020, 96680.022, -11499.071
+    Position: -74226.02, 96680.02, -11499.071
     Rotation: 0, 0, 4.1809
-- MutagenObjectType: PlacedNpc
-  FormKey: 0014B5:ITB_Wildlife.esp
-  Base: 000F50:ITB_Wildlife.esp
-  Placement:
-    Position: -74207.163, 96775.258, -11499.071
-    Rotation: 0, 0, 10.3607
 - MutagenObjectType: PlacedNpc
   FormKey: 0014B4:ITB_Wildlife.esp
   Base: 000FBF:ITB_Wildlife.esp
   Placement:
-    Position: -73968.553, 96811.772, -11499.071
+    Position: -73968.555, 96811.77, -11499.071
     Rotation: 0, 0, 4.9639
+- MutagenObjectType: PlacedNpc
+  FormKey: 0014B5:ITB_Wildlife.esp
+  Base: 000F50:ITB_Wildlife.esp
+  Placement:
+    Position: -74207.164, 96775.26, -11499.071
+    Rotation: 0, 0, 10.3607
+MajorFlags:
+- 0x40000

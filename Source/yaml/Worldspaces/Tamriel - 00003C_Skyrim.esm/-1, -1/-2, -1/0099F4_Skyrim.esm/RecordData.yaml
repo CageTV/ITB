@@ -53,14 +53,12 @@ Regions:
 - 08EED7:Skyrim.esm
 - 0EBE30:Skyrim.esm
 - 0C5859:Skyrim.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 0013DA:ITB_Wildlife.esp
   Base: 000F99:ITB_Wildlife.esp
   Placement:
-    Position: -64336.000, -6992.000, -5295.750
+    Position: -64336, -6992, -5295.75
     Rotation: 0, 0, 0.5694
 - MutagenObjectType: PlacedNpc
   FormKey: 0013DB:ITB_Wildlife.esp
@@ -68,7 +66,7 @@ Temporary:
   LinkedReferences:
   - Reference: 0013DA:ITB_Wildlife.esp
   Placement:
-    Position: -64076.000, -6832.000, -5276.688
+    Position: -64076, -6832, -5276.688
     Rotation: 0, 0, 5.0846
 - MutagenObjectType: PlacedNpc
   FormKey: 0013DC:ITB_Wildlife.esp
@@ -76,7 +74,7 @@ Temporary:
   LinkedReferences:
   - Reference: 0013DA:ITB_Wildlife.esp
   Placement:
-    Position: -64596.000, -6882.000, -5313.645
+    Position: -64596, -6882, -5313.645
     Rotation: 0, 0, 4.3548
 - MutagenObjectType: PlacedNpc
   FormKey: 0013DD:ITB_Wildlife.esp
@@ -84,15 +82,15 @@ Temporary:
   LinkedReferences:
   - Reference: 0013DA:ITB_Wildlife.esp
   Placement:
-    Position: -64226.000, -7252.000, -5267.875
-    Rotation: 0, 0, 0.2630
+    Position: -64226, -7252, -5267.875
+    Rotation: 0, 0, 0.263
 - MutagenObjectType: PlacedNpc
   FormKey: 0013DE:ITB_Wildlife.esp
   Base: 000F97:ITB_Wildlife.esp
   LinkedReferences:
   - Reference: 0013DC:ITB_Wildlife.esp
   Placement:
-    Position: -64676.000, -6802.000, -5295.434
+    Position: -64676, -6802, -5295.434
     Rotation: 0, 0, 6.1682
 - MutagenObjectType: PlacedNpc
   FormKey: 0013DF:ITB_Wildlife.esp
@@ -100,7 +98,7 @@ Temporary:
   LinkedReferences:
   - Reference: 0013DD:ITB_Wildlife.esp
   Placement:
-    Position: -64146.000, -7332.000, -5275.125
+    Position: -64146, -7332, -5275.125
     Rotation: 0, 0, 6.0587
 - MutagenObjectType: PlacedNpc
   FormKey: 0013E0:ITB_Wildlife.esp
@@ -108,21 +106,23 @@ Temporary:
   LinkedReferences:
   - Reference: 0013DB:ITB_Wildlife.esp
   Placement:
-    Position: -64224.499, -6810.832, -5268.688
-    Rotation: 0, 0, 3.0000
+    Position: -64224.5, -6810.832, -5268.688
+    Rotation: 0, 0, 3
 - MutagenObjectType: PlacedNpc
   FormKey: 0013E1:ITB_Wildlife.esp
   Base: 000F97:ITB_Wildlife.esp
   LinkedReferences:
   - Reference: 0013DD:ITB_Wildlife.esp
   Placement:
-    Position: -64183.451, -7395.839, -5259.875
-    Rotation: 0, 0, 5.0000
+    Position: -64183.45, -7395.839, -5259.875
+    Rotation: 0, 0, 5
 - MutagenObjectType: PlacedNpc
   FormKey: 0013E2:ITB_Wildlife.esp
   Base: 000F97:ITB_Wildlife.esp
   LinkedReferences:
   - Reference: 0013DF:ITB_Wildlife.esp
   Placement:
-    Position: -64032.915, -7233.452, -5267.125
-    Rotation: 0, 0, 7.0000
+    Position: -64032.914, -7233.452, -5267.125
+    Rotation: 0, 0, 7
+MajorFlags:
+- 0x40000

@@ -25,21 +25,12 @@ ScheduleMinute: -1
 Unknown3: 0x000000
 DataInputVersion: 7
 Data:
-- Key: 7
+- Key: 0
   Value:
-    MutagenObjectType: PackageDataTarget
-    Name: Flee From Target
-    Flags:
-    - Public
-    Target:
-      MutagenObjectType: PackageTargetLinkedReference
-      Keyword: 0F71C8:Skyrim.esm
-- Key: 6
-  Value:
-    MutagenObjectType: PackageDataObjectList
-    Name: Flee From Target(s) Object List
+    MutagenObjectType: PackageDataBool
+    Name: Flee From?
     Flags: []
-    Data: 768
+    Data: True
 - Key: 1
   Value:
     MutagenObjectType: PackageDataFloat
@@ -47,12 +38,6 @@ Data:
     Flags:
     - Public
     Data: 2000
-- Key: 0
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: Flee From?
-    Flags: []
-    Data: True
 - Key: 3
   Value:
     MutagenObjectType: PackageDataLocation
@@ -68,6 +53,21 @@ Data:
     Name: Avoid-node Radius
     Flags: []
     Data: 200
+- Key: 6
+  Value:
+    MutagenObjectType: PackageDataObjectList
+    Name: Flee From Target(s) Object List
+    Flags: []
+    Data: 768
+- Key: 7
+  Value:
+    MutagenObjectType: PackageDataTarget
+    Name: Flee From Target
+    Flags:
+    - Public
+    Target:
+      MutagenObjectType: PackageTargetLinkedReference
+      Keyword: 0F71C8:Skyrim.esm
 - Key: 10
   Value:
     MutagenObjectType: PackageDataLocation

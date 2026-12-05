@@ -1,5 +1,9 @@
 FormKey: 000E9A:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_DLC1HuskyBareYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -11, -41, 0
   Second: 11, 41, 43
@@ -21,15 +25,13 @@ Factions:
 DeathItem: 03AD7D:Skyrim.esm
 Voice: 011687:Dawnguard.esm
 Race: 018B36:Dawnguard.esm
-Height: 0.55
 WornArmor: 018B37:Dawnguard.esm
 AttackRace: 0131EE:Skyrim.esm
 AIData:
-  Aggression: Unaggressive
-  Confidence: Cowardly
   EnergyLevel: 50
   Responsibility: NoCrime
-  Assistance: HelpsNobody
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 01CE17:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -114,10 +116,9 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 030004:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 50
 SoundLevel: Normal
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 000880:ITB_Wildlife.esp
 TextureLighting: '#007F7F7F'
 MajorFlags:

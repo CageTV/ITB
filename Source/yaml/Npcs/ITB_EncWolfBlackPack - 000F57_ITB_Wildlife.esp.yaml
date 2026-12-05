@@ -18,13 +18,13 @@ Configuration:
   SpeedMultiplier: 100
   DispositionBase: 35
 Factions:
-- Faction: 03E691:Skyrim.esm
-  Fluff: 0x000000
 - Faction: 00084A:ITB_Wildlife.esp
   Fluff: 0x000000
 - Faction: 000862:ITB_Wildlife.esp
   Fluff: 0x000000
 - Faction: 000870:ITB_Wildlife.esp
+  Fluff: 0x000000
+- Faction: 03E691:Skyrim.esm
   Fluff: 0x000000
 DeathItem: 000E24:ITB_Wildlife.esp
 Voice: 01F6A7:Skyrim.esm

@@ -27,6 +27,7 @@ ScheduleMinute: -1
 Unknown3: 0x000000
 PackageTemplate: 0283F0:Skyrim.esm
 DataInputVersion: 1
+Data: []
 XnamMarker: 0x02
 OnBegin:
   Topics:

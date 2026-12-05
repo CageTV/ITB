@@ -47,14 +47,14 @@ Data:
     Target:
       MutagenObjectType: PackageTargetObjectType
       Type: Npcs
-- Key: 4
-  Value:
-    MutagenObjectType: PackageDataInt
-    Data: 3
 - Key: 2
   Value:
     MutagenObjectType: PackageDataObjectList
     Data: 0
+- Key: 4
+  Value:
+    MutagenObjectType: PackageDataInt
+    Data: 3
 - Key: 6
   Value:
     MutagenObjectType: PackageDataBool

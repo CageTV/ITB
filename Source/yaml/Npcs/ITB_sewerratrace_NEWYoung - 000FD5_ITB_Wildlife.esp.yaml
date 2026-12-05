@@ -1,5 +1,9 @@
 FormKey: 000FD5:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_sewerratrace_NEWYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -8, -34, 0
   Second: 8, 34, 31
@@ -13,8 +17,8 @@ Configuration:
     MutagenObjectType: NpcLevel
     Level: 1
   SpeedMultiplier: 250
-  HealthOffset: -40
   DispositionBase: 35
+  HealthOffset: -40
 Factions:
 - Faction: 000013:Skyrim.esm
   Fluff: 0x000000
@@ -24,7 +28,6 @@ Factions:
   Fluff: 0x000000
 Voice: 0D78AD:Skyrim.esm
 Race: 00090A:ITB_Wildlife.esp
-Height: 0.55
 WornArmor: 000CA4:ITB_Wildlife.esp
 AttackRace: 00090A:ITB_Wildlife.esp
 Items:
@@ -35,6 +38,8 @@ AIData:
   EnergyLevel: 60
   Responsibility: NoCrime
   Warn: 2048
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 01CE1D:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -120,12 +125,9 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 06E27B:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 1
 SoundLevel: Normal
-Sound:
-  MutagenObjectType: NpcInheritSound
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 0EB249:Skyrim.esm
 TextureLighting: '#007F7F7F'
 MajorFlags:

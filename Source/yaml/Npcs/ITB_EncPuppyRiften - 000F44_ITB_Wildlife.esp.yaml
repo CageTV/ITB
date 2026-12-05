@@ -17,13 +17,13 @@ Configuration:
   SpeedMultiplier: 100
   DispositionBase: 35
 Factions:
+- Faction: 00084B:ITB_Wildlife.esp
+  Fluff: 0x000000
 - Faction: 000DB1:Skyrim.esm
   Fluff: 0x000000
 - Faction: 028186:Skyrim.esm
   Fluff: 0x000000
 - Faction: 043596:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 00084B:ITB_Wildlife.esp
   Fluff: 0x000000
 Voice: 00105F:ITB_Wildlife.esp
 Race: 0131EE:Skyrim.esm

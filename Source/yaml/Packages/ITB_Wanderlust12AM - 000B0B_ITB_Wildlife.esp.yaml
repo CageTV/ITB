@@ -34,6 +34,10 @@ Conditions:
 PackageTemplate: 000B3E:ITB_Wildlife.esp
 DataInputVersion: 16
 Data:
+- Key: 75
+  Value:
+    MutagenObjectType: PackageDataFloat
+    Data: 2048
 - Key: 77
   Value:
     MutagenObjectType: PackageDataLocation
@@ -73,10 +77,6 @@ Data:
   Value:
     MutagenObjectType: PackageDataBool
     Data: True
-- Key: 75
-  Value:
-    MutagenObjectType: PackageDataFloat
-    Data: 2048
 XnamMarker: 0x4C
 OnBegin:
   Topics:

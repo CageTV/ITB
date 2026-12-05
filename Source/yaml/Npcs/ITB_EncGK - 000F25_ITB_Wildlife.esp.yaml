@@ -15,13 +15,13 @@ Configuration:
   SpeedMultiplier: 100
   DispositionBase: 35
 Factions:
+- Faction: 000838:ITB_Wildlife.esp
+  Fluff: 0x000000
 - Faction: 000DB1:Skyrim.esm
   Fluff: 0x000000
 - Faction: 068D78:Skyrim.esm
   Fluff: 0x000000
 - Faction: 084D1B:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 000838:ITB_Wildlife.esp
   Fluff: 0x000000
 Voice: 01F180:Skyrim.esm
 Race: 0131EE:Skyrim.esm
@@ -38,7 +38,7 @@ Packages:
 Class: 017008:Skyrim.esm
 Name:
   TargetLanguage: English
-  Value: 
+  Value: ''
 PlayerSkills:
   SkillValues:
   - Key: OneHanded

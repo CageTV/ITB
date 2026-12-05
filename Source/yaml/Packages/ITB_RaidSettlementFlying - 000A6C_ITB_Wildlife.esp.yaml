@@ -32,6 +32,13 @@ Conditions:
     MutagenObjectType: IsInInteriorConditionData
 DataInputVersion: 16
 Data:
+- Key: 76
+  Value:
+    MutagenObjectType: PackageDataFloat
+    Name: Height
+    Flags:
+    - Public
+    Data: 2000
 - Key: 77
   Value:
     MutagenObjectType: PackageDataLocation
@@ -52,27 +59,6 @@ Data:
     Target:
       MutagenObjectType: PackageTargetObjectType
       Type: Doors
-- Key: 93
-  Value:
-    MutagenObjectType: PackageDataObjectList
-    Name: ObjectList
-    Flags:
-    - Public
-    Data: 8000
-- Key: 95
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: RandomizeList
-    Flags:
-    - Public
-    Data: True
-- Key: 76
-  Value:
-    MutagenObjectType: PackageDataFloat
-    Name: Height
-    Flags:
-    - Public
-    Data: 2000
 - Key: 80
   Value:
     MutagenObjectType: PackageDataFloat
@@ -94,6 +80,20 @@ Data:
     Flags:
     - Public
     Data: 60
+- Key: 93
+  Value:
+    MutagenObjectType: PackageDataObjectList
+    Name: ObjectList
+    Flags:
+    - Public
+    Data: 8000
+- Key: 95
+  Value:
+    MutagenObjectType: PackageDataBool
+    Name: RandomizeList
+    Flags:
+    - Public
+    Data: True
 - Key: 0
   Value:
     MutagenObjectType: APackageData

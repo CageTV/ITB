@@ -30,8 +30,8 @@ Race: 0131FD:Skyrim.esm
 WornArmor: 08650D:Skyrim.esm
 AttackRace: 0131FD:Skyrim.esm
 AIData:
-  Assistance: HelpsAllies
   EnergyLevel: 50
+  Assistance: HelpsAllies
   AggroRadiusBehavior: True
   Attack: 900
 Keywords:

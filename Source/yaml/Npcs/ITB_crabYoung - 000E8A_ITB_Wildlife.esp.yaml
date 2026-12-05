@@ -1,5 +1,9 @@
 FormKey: 000E8A:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_crabYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -21, -23, 0
   Second: 21, 23, 31
@@ -22,7 +26,6 @@ Factions:
   Fluff: 0x000000
 Voice: 03E8A6:Skyrim.esm
 Race: 0008C4:ITB_Wildlife.esp
-Height: 0.55
 WornArmor: 000C5C:ITB_Wildlife.esp
 AttackRace: 0008C4:ITB_Wildlife.esp
 Items:
@@ -121,6 +124,7 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 0BB4AF:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 30
 SoundLevel: Normal
 Sound:

@@ -57,44 +57,42 @@ Regions:
 - 08EED7:Skyrim.esm
 - 0C5859:Skyrim.esm
 Location: 018E3F:Skyrim.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 001502:ITB_Wildlife.esp
   Base: 0A91A0:Skyrim.esm
   Placement:
-    Position: 19056.389, -16670.430, -4563.948
+    Position: 19056.389, -16670.43, -4563.948
     Rotation: 0, 0, 4.9992
 - MutagenObjectType: PlacedNpc
   FormKey: 001503:ITB_Wildlife.esp
   Base: 023A90:Skyrim.esm
   Placement:
-    Position: 18781.878, -16685.341, -4563.948
+    Position: 18781.879, -16685.342, -4563.948
     Rotation: 0, 0, 3.9581
 - MutagenObjectType: PlacedNpc
   FormKey: 001504:ITB_Wildlife.esp
   Base: 04359C:Skyrim.esm
   Placement:
-    Position: 18644.286, -16653.317, -4563.948
+    Position: 18644.285, -16653.316, -4563.948
     Rotation: 0, 0, 3.6477
 - MutagenObjectType: PlacedNpc
   FormKey: 001505:ITB_Wildlife.esp
   Base: 04359C:Skyrim.esm
   Placement:
-    Position: 18996.121, -16679.409, -4563.948
+    Position: 18996.121, -16679.408, -4563.948
     Rotation: 0, 0, 4.7214
 - MutagenObjectType: PlacedNpc
   FormKey: 001506:ITB_Wildlife.esp
   Base: 000FFA:ITB_Wildlife.esp
   Placement:
-    Position: 18731.469, -16624.038, -4563.948
+    Position: 18731.469, -16624.037, -4563.948
     Rotation: 0, 0, 3.7014
 - MutagenObjectType: PlacedNpc
   FormKey: 001507:ITB_Wildlife.esp
   Base: 000FFA:ITB_Wildlife.esp
   Placement:
-    Position: 18954.663, -16857.464, -4563.948
+    Position: 18954.662, -16857.465, -4563.948
     Rotation: 0, 0, 4.6135
 - MutagenObjectType: PlacedNpc
   FormKey: 001508:ITB_Wildlife.esp
@@ -103,38 +101,37 @@ Temporary:
     Position: 18936.889, -16671.836, -4563.948
     Rotation: 0, 0, 4.4491
 - MutagenObjectType: PlacedNpc
-  FormKey: 00150B:ITB_Wildlife.esp
-  Base: 000F50:ITB_Wildlife.esp
-  Placement:
-    Position: 18839.175, -16615.570, -4563.948
-    Rotation: 0, 0, 10.2140
-- MutagenObjectType: PlacedNpc
   FormKey: 001509:ITB_Wildlife.esp
   Base: 000FBF:ITB_Wildlife.esp
   Placement:
-    Position: 19014.258, -16768.765, -4563.948
+    Position: 19014.258, -16768.766, -4563.948
     Rotation: 0, 0, 4.7773
 - MutagenObjectType: PlacedNpc
   FormKey: 00150A:ITB_Wildlife.esp
   Base: 000FBF:ITB_Wildlife.esp
   Placement:
-    Position: 19290.839, -16727.698, -4563.948
-    Rotation: 0, 0, 5.5480
+    Position: 19290.84, -16727.697, -4563.948
+    Rotation: 0, 0, 5.548
+- MutagenObjectType: PlacedNpc
+  FormKey: 00150B:ITB_Wildlife.esp
+  Base: 000F50:ITB_Wildlife.esp
+  Placement:
+    Position: 18839.176, -16615.57, -4563.948
+    Rotation: 0, 0, 10.214
 - MutagenObjectType: PlacedNpc
   FormKey: 001650:ITB_Wildlife.esp
   Base: 001644:ITB_Wildlife.esp
   Placement:
-    Position: 18881.469, -16624.038, -4493.948
-    Rotation: 0, 0, 0
+    Position: 18881.469, -16624.037, -4493.948
 - MutagenObjectType: PlacedNpc
   FormKey: 001651:ITB_Wildlife.esp
   Base: 001645:ITB_Wildlife.esp
   Placement:
-    Position: 18881.469, -16494.038, -4493.948
-    Rotation: 0, 0, 0
+    Position: 18881.469, -16494.037, -4493.948
 - MutagenObjectType: PlacedNpc
   FormKey: 001652:ITB_Wildlife.esp
   Base: 001646:ITB_Wildlife.esp
   Placement:
-    Position: 18881.469, -16754.038, -4493.948
-    Rotation: 0, 0, 0
+    Position: 18881.469, -16754.037, -4493.948
+MajorFlags:
+- 0x40000

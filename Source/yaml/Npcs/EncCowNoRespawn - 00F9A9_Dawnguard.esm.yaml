@@ -19,6 +19,10 @@ Configuration:
   DispositionBase: 35
   HealthOffset: 50
 Factions:
+- Faction: 00084B:ITB_Wildlife.esp
+  Fluff: 0x000000
+- Faction: 00084D:ITB_Wildlife.esp
+  Fluff: 0x000000
 - Faction: 000013:Skyrim.esm
   Fluff: 0x000000
 - Faction: 02E894:Skyrim.esm
@@ -26,10 +30,6 @@ Factions:
 - Faction: 03E095:Skyrim.esm
   Fluff: 0x000000
 - Faction: 04E849:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 00084B:ITB_Wildlife.esp
-  Fluff: 0x000000
-- Faction: 00084D:ITB_Wildlife.esp
   Fluff: 0x000000
 DeathItem: 03AD7B:Skyrim.esm
 Voice: 01F15F:Skyrim.esm

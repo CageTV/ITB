@@ -1,5 +1,9 @@
 FormKey: 000E8B:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_cyrodiilwolfPackMember
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -20, -74, 0
   Second: 20, 74, 78
@@ -41,6 +45,8 @@ AIData:
   Unused: 69
   WarnOrAttack: 2000
   Attack: 1500
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 0131E6:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -131,8 +137,6 @@ SoundLevel: Normal
 Sound:
   MutagenObjectType: NpcInheritSound
   InheritsSoundsFrom: 0A85C7:Skyrim.esm
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 095F47:Skyrim.esm
 TextureLighting: '#00808080'
 MajorFlags:

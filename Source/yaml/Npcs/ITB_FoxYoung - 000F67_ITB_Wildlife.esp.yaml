@@ -1,5 +1,9 @@
 FormKey: 000F67:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_FoxYoung
+SkyrimMajorRecordFlags:
+- Compressed
 Configuration:
   Flags:
   - UseTemplate
@@ -7,18 +11,16 @@ Configuration:
     MutagenObjectType: NpcLevel
     Level: 1
   SpeedMultiplier: 100
-  HealthOffset: -40
   DispositionBase: 35
+  HealthOffset: -40
 Voice: 009400:Dawnguard.esm
 Race: 109C7C:Skyrim.esm
-Height: 0.55
-Packages:
-- 0009B4:ITB_Wildlife.esp
 AttackRace: 109C7C:Skyrim.esm
 AIData:
-  Confidence: Cowardly
   EnergyLevel: 50
   Responsibility: NoCrime
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 017008:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -100,6 +102,7 @@ PlayerSkills:
     Value: 0
   GearedUpWeapons: 1
 NAM5: 255
+Height: 0.55
 Weight: 50
 SoundLevel: Normal
 Sound:

@@ -15,13 +15,19 @@ ScheduleMinute: -1
 Unknown3: 0x000000
 DataInputVersion: 10
 Data:
-- Key: 33
+- Key: 22
   Value:
-    MutagenObjectType: PackageDataObjectList
-    Name: FleeFrom
+    MutagenObjectType: PackageDataBool
+    Name: False
     Flags:
     - Public
-    Data: 512
+- Key: 23
+  Value:
+    MutagenObjectType: PackageDataFloat
+    Name: GoalRadius
+    Flags:
+    - Public
+    Data: 128
 - Key: 27
   Value:
     MutagenObjectType: PackageDataLocation
@@ -33,13 +39,6 @@ Data:
         MutagenObjectType: LocationFallback
         Type: NearSelf
       Radius: 1000
-- Key: 23
-  Value:
-    MutagenObjectType: PackageDataFloat
-    Name: GoalRadius
-    Flags:
-    - Public
-    Data: 128
 - Key: 29
   Value:
     MutagenObjectType: PackageDataBool
@@ -47,12 +46,13 @@ Data:
     Flags:
     - Public
     Data: True
-- Key: 22
+- Key: 33
   Value:
-    MutagenObjectType: PackageDataBool
-    Name: False
+    MutagenObjectType: PackageDataObjectList
+    Name: FleeFrom
     Flags:
     - Public
+    Data: 512
 - Key: 0
   Value:
     MutagenObjectType: APackageData
@@ -65,17 +65,17 @@ Data:
     Name: Target Criteria
     Flags:
     - Public
+- Key: 2
+  Value:
+    MutagenObjectType: APackageData
+    Name: Find Results
+    Flags: []
 - Key: 4
   Value:
     MutagenObjectType: APackageData
     Name: Num to acquire
     Flags:
     - Public
-- Key: 2
-  Value:
-    MutagenObjectType: APackageData
-    Name: Find Results
-    Flags: []
 - Key: 6
   Value:
     MutagenObjectType: APackageData

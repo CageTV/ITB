@@ -53,11 +53,11 @@ Regions:
 - 0A09FA:Skyrim.esm
 - 0C5859:Skyrim.esm
 Location: 00308A:HearthFires.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 0013D2:ITB_Wildlife.esp
   Base: 000FF2:ITB_Wildlife.esp
   Placement:
     Position: -11262.437, -70538.04, 2376.873
+MajorFlags:
+- 0x40000

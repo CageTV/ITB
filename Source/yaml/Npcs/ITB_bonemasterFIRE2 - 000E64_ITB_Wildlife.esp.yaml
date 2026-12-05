@@ -42,10 +42,10 @@ WornArmor: 000CFF:ITB_Wildlife.esp
 AttackRace: 0008BF:ITB_Wildlife.esp
 Items:
 - Item:
-    Item: 001080:ITB_Wildlife.esp
+    Item: 001044:ITB_Wildlife.esp
     Count: 1
 - Item:
-    Item: 001044:ITB_Wildlife.esp
+    Item: 001080:ITB_Wildlife.esp
     Count: 1
 - Item:
     Item: 00000F:Skyrim.esm

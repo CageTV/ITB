@@ -150,6 +150,12 @@ Conditions:
 PackageTemplate: 0C7039:Skyrim.esm
 DataInputVersion: 8
 Data:
+- Key: 0
+  Value:
+    MutagenObjectType: PackageDataBool
+- Key: 1
+  Value:
+    MutagenObjectType: PackageDataFloat
 - Key: 3
   Value:
     MutagenObjectType: PackageDataLocation
@@ -158,20 +164,14 @@ Data:
         MutagenObjectType: LocationFallback
         Type: NearPackageStart
       Radius: 2000
-- Key: 6
-  Value:
-    MutagenObjectType: PackageDataObjectList
-    Data: 0
-- Key: 1
-  Value:
-    MutagenObjectType: PackageDataFloat
-- Key: 0
-  Value:
-    MutagenObjectType: PackageDataBool
 - Key: 4
   Value:
     MutagenObjectType: PackageDataFloat
     Data: 2000
+- Key: 6
+  Value:
+    MutagenObjectType: PackageDataObjectList
+    Data: 0
 - Key: 14
   Value:
     MutagenObjectType: PackageDataBool

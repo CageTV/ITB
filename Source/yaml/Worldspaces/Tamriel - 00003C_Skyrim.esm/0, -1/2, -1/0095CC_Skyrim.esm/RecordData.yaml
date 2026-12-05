@@ -56,8 +56,6 @@ Regions:
 - 03554C:Skyrim.esm
 - 0C5859:Skyrim.esm
 Water: 108AC7:Skyrim.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 00153E:ITB_Wildlife.esp
@@ -69,3 +67,5 @@ Temporary:
   Base: 000FF2:ITB_Wildlife.esp
   Placement:
     Position: 88160.23, -3230.9414, -9616
+MajorFlags:
+- 0x40000

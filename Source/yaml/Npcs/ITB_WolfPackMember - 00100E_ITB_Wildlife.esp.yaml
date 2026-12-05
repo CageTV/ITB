@@ -1,5 +1,9 @@
 FormKey: 00100E:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_WolfPackMember
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -20, -74, 0
   Second: 20, 74, 78
@@ -34,6 +38,8 @@ AIData:
   AggroRadiusBehavior: True
   WarnOrAttack: 1000
   Attack: 500
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 0131E6:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -124,8 +130,6 @@ SoundLevel: Normal
 Sound:
   MutagenObjectType: NpcInheritSound
   InheritsSoundsFrom: 0A85C7:Skyrim.esm
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 0008A6:ITB_Wildlife.esp
 TextureLighting: '#00808080'
 MajorFlags:

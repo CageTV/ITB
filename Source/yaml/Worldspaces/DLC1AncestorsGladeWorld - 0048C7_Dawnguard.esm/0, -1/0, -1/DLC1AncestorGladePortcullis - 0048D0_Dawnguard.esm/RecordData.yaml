@@ -12,8 +12,6 @@ Grid:
 WaterHeight: 3.4028235E+38
 Regions:
 - 092C8E:Skyrim.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 001374:ITB_Wildlife.esp
@@ -32,5 +30,7 @@ Temporary:
   LinkedReferences:
   - Reference: 001375:ITB_Wildlife.esp
   Placement:
-    Position: 516.388, -296.868, 928.030
-    Rotation: 0, 0, 3.0000
+    Position: 516.388, -296.868, 928.03
+    Rotation: 0, 0, 3
+MajorFlags:
+- 0x40000

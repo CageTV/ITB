@@ -30,6 +30,41 @@ Conditions:
     MutagenObjectType: IsInInteriorConditionData
 DataInputVersion: 7
 Data:
+- Key: 0
+  Value:
+    MutagenObjectType: PackageDataBool
+    Name: Flee From?
+    Flags: []
+    Data: True
+- Key: 1
+  Value:
+    MutagenObjectType: PackageDataFloat
+    Name: Distance to Flee
+    Flags:
+    - Public
+    Data: 3000
+- Key: 3
+  Value:
+    MutagenObjectType: PackageDataLocation
+    Name: Flee To Location
+    Flags: []
+    Location:
+      Target:
+        MutagenObjectType: LocationFallback
+        Type: NearPackageStart
+      Radius: 3000
+- Key: 4
+  Value:
+    MutagenObjectType: PackageDataFloat
+    Name: Avoid-node Radius
+    Flags: []
+    Data: 512
+- Key: 6
+  Value:
+    MutagenObjectType: PackageDataObjectList
+    Name: Found Dragon
+    Flags: []
+    Data: 768
 - Key: 7
   Value:
     MutagenObjectType: PackageDataTarget
@@ -39,6 +74,39 @@ Data:
     Target:
       MutagenObjectType: PackageTargetObjectID
       Reference: 032D9C:Skyrim.esm
+- Key: 10
+  Value:
+    MutagenObjectType: PackageDataLocation
+    Name: SearchLocation
+    Flags:
+    - Public
+    Location:
+      Target:
+        MutagenObjectType: LocationFallback
+        Type: NearSelf
+      Radius: 1000
+- Key: 13
+  Value:
+    MutagenObjectType: PackageDataBool
+    Name: SearchOwnInventory
+    Flags: []
+- Key: 15
+  Value:
+    MutagenObjectType: PackageDataBool
+    Name: Forget dead threats
+    Flags:
+    - Public
+- Key: 17
+  Value:
+    MutagenObjectType: PackageDataBool
+    Name: Quiet
+    Flags:
+    - Public
+- Key: 19
+  Value:
+    MutagenObjectType: PackageDataBool
+    Name: False
+    Flags: []
 - Key: 23
   Value:
     MutagenObjectType: PackageDataTarget
@@ -75,12 +143,6 @@ Data:
     Target:
       MutagenObjectType: PackageTargetObjectID
       Reference: 043597:Skyrim.esm
-- Key: 6
-  Value:
-    MutagenObjectType: PackageDataObjectList
-    Name: Found Dragon
-    Flags: []
-    Data: 768
 - Key: 29
   Value:
     MutagenObjectType: PackageDataObjectList
@@ -109,68 +171,6 @@ Data:
     Flags:
     - Public
     Data: 768
-- Key: 3
-  Value:
-    MutagenObjectType: PackageDataLocation
-    Name: Flee To Location
-    Flags: []
-    Location:
-      Target:
-        MutagenObjectType: LocationFallback
-        Type: NearPackageStart
-      Radius: 3000
-- Key: 10
-  Value:
-    MutagenObjectType: PackageDataLocation
-    Name: SearchLocation
-    Flags:
-    - Public
-    Location:
-      Target:
-        MutagenObjectType: LocationFallback
-        Type: NearSelf
-      Radius: 1000
-- Key: 1
-  Value:
-    MutagenObjectType: PackageDataFloat
-    Name: Distance to Flee
-    Flags:
-    - Public
-    Data: 3000
-- Key: 4
-  Value:
-    MutagenObjectType: PackageDataFloat
-    Name: Avoid-node Radius
-    Flags: []
-    Data: 512
-- Key: 0
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: Flee From?
-    Flags: []
-    Data: True
-- Key: 13
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: SearchOwnInventory
-    Flags: []
-- Key: 15
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: Forget dead threats
-    Flags:
-    - Public
-- Key: 17
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: Quiet
-    Flags:
-    - Public
-- Key: 19
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: False
-    Flags: []
 - Key: 8
   Value:
     MutagenObjectType: APackageData

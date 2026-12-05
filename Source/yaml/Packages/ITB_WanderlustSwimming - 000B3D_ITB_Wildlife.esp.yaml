@@ -34,6 +34,13 @@ Conditions:
     MutagenObjectType: IsInInteriorConditionData
 DataInputVersion: 16
 Data:
+- Key: 75
+  Value:
+    MutagenObjectType: PackageDataFloat
+    Name: Minimum Distance
+    Flags:
+    - Public
+    Data: 2048
 - Key: 77
   Value:
     MutagenObjectType: PackageDataLocation
@@ -100,13 +107,6 @@ Data:
     Flags:
     - Public
     Data: True
-- Key: 75
-  Value:
-    MutagenObjectType: PackageDataFloat
-    Name: Minimum Distance
-    Flags:
-    - Public
-    Data: 2048
 - Key: 0
   Value:
     MutagenObjectType: APackageData

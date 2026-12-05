@@ -19,9 +19,9 @@ Configuration:
 Factions:
 - Faction: 018C4F:Dawnguard.esm
   Fluff: 0x000000
-- Faction: 00086C:ITB_Wildlife.esp
-  Fluff: 0x000000
 - Faction: 00082A:ITB_Wildlife.esp
+  Fluff: 0x000000
+- Faction: 00086C:ITB_Wildlife.esp
   Fluff: 0x000000
 - Faction: 02E893:Skyrim.esm
   Fluff: 0x000000

@@ -8,6 +8,7 @@ SkyrimMajorRecordFlags:
 - Compressed
 Name:
   TargetLanguage: English
+  Value: ''
 Flags:
 - IsInteriorCell
 - HasWater
@@ -49,8 +50,6 @@ AcousticSpace: 04075D:Skyrim.esm
 EncounterZone: 09FBB9:Skyrim.esm
 Music: 05615B:Skyrim.esm
 ImageSpace: 05C73D:Skyrim.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 001234:ITB_Wildlife.esp
@@ -133,15 +132,15 @@ Temporary:
   - Reference: 00123B:ITB_Wildlife.esp
   Placement:
     Position: -3670.947, -3790.316, -102.067
-    Rotation: 0, 0, 3.0000
+    Rotation: 0, 0, 3
 - MutagenObjectType: PlacedNpc
   FormKey: 001243:ITB_Wildlife.esp
   Base: 000FCA:ITB_Wildlife.esp
   LinkedReferences:
   - Reference: 00123D:ITB_Wildlife.esp
   Placement:
-    Position: -3905.530, -4938.042, 155.068
-    Rotation: 0, 0, 5.0000
+    Position: -3905.53, -4938.042, 155.068
+    Rotation: 0, 0, 5
 - MutagenObjectType: PlacedNpc
   FormKey: 001244:ITB_Wildlife.esp
   Base: 000FCA:ITB_Wildlife.esp
@@ -149,12 +148,14 @@ Temporary:
   - Reference: 00123F:ITB_Wildlife.esp
   Placement:
     Position: -3784.607, -3216.059, 423.087
-    Rotation: 0, 0, 7.0000
+    Rotation: 0, 0, 7
 - MutagenObjectType: PlacedNpc
   FormKey: 001245:ITB_Wildlife.esp
   Base: 000FCA:ITB_Wildlife.esp
   LinkedReferences:
   - Reference: 001241:ITB_Wildlife.esp
   Placement:
-    Position: -2610.823, -2524.940, 348.823
-    Rotation: 0, 0, 9.0000
+    Position: -2610.823, -2524.94, 348.823
+    Rotation: 0, 0, 9
+MajorFlags:
+- 0x40000

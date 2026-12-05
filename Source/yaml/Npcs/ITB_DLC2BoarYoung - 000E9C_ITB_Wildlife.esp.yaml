@@ -1,5 +1,9 @@
 FormKey: 000E9C:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_DLC2BoarYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -22, -54, 0
   Second: 22, 54, 78
@@ -11,8 +15,8 @@ Configuration:
     MutagenObjectType: NpcLevel
     Level: 1
   SpeedMultiplier: 100
-  HealthOffset: -40
   DispositionBase: 35
+  HealthOffset: -40
 Factions:
 - Faction: 01D9C9:Dragonborn.esm
   Fluff: 0x000000
@@ -25,15 +29,13 @@ Factions:
 DeathItem: 032C7B:Dragonborn.esm
 Voice: 024C3E:Dragonborn.esm
 Race: 024038:Dragonborn.esm
-Height: 0.55
 WornArmor: 024039:Dragonborn.esm
 AttackRace: 024038:Dragonborn.esm
 AIData:
-  Aggression: Unaggressive
-  Confidence: Cowardly
   EnergyLevel: 50
   Responsibility: NoCrime
-  Assistance: HelpsNobody
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 106AED:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -118,13 +120,12 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 0559F5:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 50
 SoundLevel: Normal
 Sound:
   MutagenObjectType: NpcInheritSound
   InheritsSoundsFrom: 03ABCF:Dragonborn.esm
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 000876:ITB_Wildlife.esp
 TextureLighting: '#00808080'
 MajorFlags:

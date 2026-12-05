@@ -32,12 +32,6 @@ Conditions:
 PackageTemplate: 03EAB8:Skyrim.esm
 DataInputVersion: 29
 Data:
-- Key: 24
-  Value:
-    MutagenObjectType: PackageDataTarget
-    Type: SingleRef
-    Target:
-      MutagenObjectType: PackageTargetLinkedReference
 - Key: 3
   Value:
     MutagenObjectType: PackageDataFloat
@@ -50,14 +44,12 @@ Data:
   Value:
     MutagenObjectType: PackageDataFloat
     Data: 500
-- Key: 46
+- Key: 24
   Value:
-    MutagenObjectType: PackageDataFloat
-    Data: 512
-- Key: 47
-  Value:
-    MutagenObjectType: PackageDataFloat
-    Data: 768
+    MutagenObjectType: PackageDataTarget
+    Type: SingleRef
+    Target:
+      MutagenObjectType: PackageTargetLinkedReference
 - Key: 26
   Value:
     MutagenObjectType: PackageDataLocation
@@ -66,6 +58,12 @@ Data:
         MutagenObjectType: LocationFallback
         Type: NearEditorLocation
       Radius: 512
+- Key: 35
+  Value:
+    MutagenObjectType: PackageDataTarget
+    Type: SingleRef
+    Target:
+      MutagenObjectType: PackageTargetSelf
 - Key: 37
   Value:
     MutagenObjectType: PackageDataLocation
@@ -73,12 +71,14 @@ Data:
       Target:
         MutagenObjectType: LocationKeyword
       Radius: 512
-- Key: 35
+- Key: 46
   Value:
-    MutagenObjectType: PackageDataTarget
-    Type: SingleRef
-    Target:
-      MutagenObjectType: PackageTargetSelf
+    MutagenObjectType: PackageDataFloat
+    Data: 512
+- Key: 47
+  Value:
+    MutagenObjectType: PackageDataFloat
+    Data: 768
 - Key: 52
   Value:
     MutagenObjectType: PackageDataTarget

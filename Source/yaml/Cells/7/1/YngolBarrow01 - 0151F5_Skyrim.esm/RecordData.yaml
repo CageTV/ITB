@@ -8,6 +8,7 @@ SkyrimMajorRecordFlags:
 - Compressed
 Name:
   TargetLanguage: English
+  Value: ''
 Flags:
 - IsInteriorCell
 - HasWater
@@ -52,8 +53,6 @@ AcousticSpace: 02B3AE:Skyrim.esm
 EncounterZone: 03EC8F:Skyrim.esm
 Music: 05228A:Skyrim.esm
 ImageSpace: 089D4E:Skyrim.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 0012B8:ITB_Wildlife.esp
@@ -87,4 +86,6 @@ Temporary:
   - Reference: 0012BC:ITB_Wildlife.esp
   Placement:
     Position: 4520.289, -1249.954, -416.233
-    Rotation: 0, 0, 3.0000
+    Rotation: 0, 0, 3
+MajorFlags:
+- 0x40000

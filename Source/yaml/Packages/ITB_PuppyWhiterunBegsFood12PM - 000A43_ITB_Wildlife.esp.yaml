@@ -12,16 +12,6 @@ Unknown3: 0x000000
 ScheduleDurationInMinutes: 120
 DataInputVersion: 10
 Data:
-- Key: 24
-  Value:
-    MutagenObjectType: PackageDataLocation
-    Name: Travel To
-    Flags:
-    - Public
-    Location:
-      Target:
-        MutagenObjectType: LocationTarget
-      Radius: 16
 - Key: 0
   Value:
     MutagenObjectType: PackageDataLocation
@@ -42,6 +32,12 @@ Data:
     Target:
       MutagenObjectType: PackageTargetObjectType
       Type: Creatures
+- Key: 2
+  Value:
+    MutagenObjectType: PackageDataObjectList
+    Name: Find Results
+    Flags: []
+    Data: 512
 - Key: 4
   Value:
     MutagenObjectType: PackageDataInt
@@ -49,12 +45,6 @@ Data:
     Flags:
     - Public
     Data: 3
-- Key: 2
-  Value:
-    MutagenObjectType: PackageDataObjectList
-    Name: Find Results
-    Flags: []
-    Data: 512
 - Key: 6
   Value:
     MutagenObjectType: PackageDataBool
@@ -103,6 +93,16 @@ Data:
     Flags:
     - Public
     Data: True
+- Key: 24
+  Value:
+    MutagenObjectType: PackageDataLocation
+    Name: Travel To
+    Flags:
+    - Public
+    Location:
+      Target:
+        MutagenObjectType: LocationTarget
+      Radius: 16
 XnamMarker: 0x19
 ProcedureTree:
 - BranchType: Sequence

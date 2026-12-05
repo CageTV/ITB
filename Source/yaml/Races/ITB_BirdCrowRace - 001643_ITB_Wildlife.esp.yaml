@@ -84,6 +84,7 @@ Voices:
   Female: 01F152:Skyrim.esm
 FacegenMainClamp: 5
 FacegenFaceClamp: 3
+BodyData: {}
 BehaviorGraph:
   Male:
     File: Critters\SmallBird01.hkx

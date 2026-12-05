@@ -46,8 +46,6 @@ MaxHeightData:
 WaterHeight: 3.4028235E+38
 Regions:
 - 00D95E:Dawnguard.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 001380:ITB_Wildlife.esp
@@ -67,3 +65,5 @@ Temporary:
   Placement:
     Position: -5472.5176, -7226.9893, -3937.8384
     Rotation: 0, 0, 1.5000005
+MajorFlags:
+- 0x40000

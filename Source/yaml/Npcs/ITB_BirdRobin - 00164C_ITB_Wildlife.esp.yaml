@@ -117,8 +117,6 @@ NAM5: 255
 Height: 0.6
 Weight: 1
 SoundLevel: Normal
-Sound:
-  MutagenObjectType: NpcInheritSound
 TextureLighting: '#007F7F7F'
 MajorFlags:
 - 0x40000

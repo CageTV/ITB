@@ -15,24 +15,14 @@ Unknown3: 0x000000
 PackageTemplate: 0197F1:Skyrim.esm
 DataInputVersion: 7
 Data:
-- Key: 7
-  Value:
-    MutagenObjectType: PackageDataTarget
-    Target:
-      MutagenObjectType: PackageTargetSpecificReference
-      Reference: 000014:Skyrim.esm
-- Key: 6
-  Value:
-    MutagenObjectType: PackageDataObjectList
-    Data: 0
-- Key: 1
-  Value:
-    MutagenObjectType: PackageDataFloat
-    Data: 12000
 - Key: 0
   Value:
     MutagenObjectType: PackageDataBool
     Data: True
+- Key: 1
+  Value:
+    MutagenObjectType: PackageDataFloat
+    Data: 12000
 - Key: 3
   Value:
     MutagenObjectType: PackageDataLocation
@@ -44,6 +34,16 @@ Data:
   Value:
     MutagenObjectType: PackageDataFloat
     Data: 200
+- Key: 6
+  Value:
+    MutagenObjectType: PackageDataObjectList
+    Data: 0
+- Key: 7
+  Value:
+    MutagenObjectType: PackageDataTarget
+    Target:
+      MutagenObjectType: PackageTargetSpecificReference
+      Reference: 000014:Skyrim.esm
 - Key: 10
   Value:
     MutagenObjectType: PackageDataLocation

@@ -37,12 +37,6 @@ Data:
         MutagenObjectType: LocationFallback
         Type: NearEditorLocation
       Radius: 512
-- Key: 14
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: Unlock On Arrival?
-    Flags:
-    - Public
 - Key: 1
   Value:
     MutagenObjectType: PackageDataBool
@@ -78,13 +72,6 @@ Data:
     Flags:
     - Public
     Data: True
-- Key: 31
-  Value:
-    MutagenObjectType: PackageDataBool
-    Name: Allow Special Furniture
-    Flags:
-    - Public
-    Data: True
 - Key: 7
   Value:
     MutagenObjectType: PackageDataBool
@@ -92,6 +79,12 @@ Data:
     Flags:
     - Public
     Data: True
+- Key: 14
+  Value:
+    MutagenObjectType: PackageDataBool
+    Name: Unlock On Arrival?
+    Flags:
+    - Public
 - Key: 25
   Value:
     MutagenObjectType: PackageDataBool
@@ -111,6 +104,13 @@ Data:
     Flags:
     - Public
     Data: 50
+- Key: 31
+  Value:
+    MutagenObjectType: PackageDataBool
+    Name: Allow Special Furniture
+    Flags:
+    - Public
+    Data: True
 - Key: 33
   Value:
     MutagenObjectType: PackageDataFloat

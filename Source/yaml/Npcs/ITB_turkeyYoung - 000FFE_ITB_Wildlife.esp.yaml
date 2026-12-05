@@ -1,5 +1,9 @@
 FormKey: 000FFE:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_turkeyYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -5, -9, 0
   Second: 5, 9, 19
@@ -14,8 +18,8 @@ Configuration:
     MutagenObjectType: NpcLevel
     Level: 1
   SpeedMultiplier: 150
-  HealthOffset: -40
   DispositionBase: 35
+  HealthOffset: -40
 Factions:
 - Faction: 000013:Skyrim.esm
   Fluff: 0x000000
@@ -27,9 +31,6 @@ Factions:
   Fluff: 0x000000
 Voice: 0D78AD:Skyrim.esm
 Race: 000918:ITB_Wildlife.esp
-Height: 0.55
-Packages:
-- 0009B4:ITB_Wildlife.esp
 WornArmor: 000D0F:ITB_Wildlife.esp
 AttackRace: 000918:ITB_Wildlife.esp
 Items:
@@ -37,9 +38,10 @@ Items:
     Item: 001095:ITB_Wildlife.esp
     Count: 1
 AIData:
-  Confidence: Cowardly
   EnergyLevel: 60
   Responsibility: NoCrime
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 01CE1D:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -125,10 +127,9 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 0A919F:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 1
 SoundLevel: Normal
-Sound:
-  MutagenObjectType: NpcInheritSound
 TextureLighting: '#007F7F7F'
 MajorFlags:
 - 0x40000

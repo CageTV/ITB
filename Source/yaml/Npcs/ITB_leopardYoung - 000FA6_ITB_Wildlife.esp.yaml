@@ -1,5 +1,9 @@
 FormKey: 000FA6:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_leopardYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -15, -55, 0
   Second: 15, 55, 60
@@ -27,14 +31,13 @@ Factions:
   Fluff: 0x000000
 Voice: 01920C:Skyrim.esm
 Race: 0008FA:ITB_Wildlife.esp
-Height: 0.55
 WornArmor: 000C9A:ITB_Wildlife.esp
 AttackRace: 000915:ITB_Wildlife.esp
 AIData:
-  Confidence: Cowardly
   EnergyLevel: 50
-  Assistance: HelpsNobody
   Unused: 3
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 0131E6:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -119,13 +122,12 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 01CDE6:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 100
 SoundLevel: Normal
 Sound:
   MutagenObjectType: NpcInheritSound
   InheritsSoundsFrom: 000E7F:ITB_Wildlife.esp
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 095F47:Skyrim.esm
 TextureLighting: '#00808080'
 MajorFlags:

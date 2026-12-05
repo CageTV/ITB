@@ -46,6 +46,12 @@ Data:
     Target:
       MutagenObjectType: PackageTargetObjectID
       Reference: 00081B:ITB_Wildlife.esp
+- Key: 2
+  Value:
+    MutagenObjectType: PackageDataObjectList
+    Name: Find Results
+    Flags: []
+    Data: 8000
 - Key: 4
   Value:
     MutagenObjectType: PackageDataInt
@@ -53,12 +59,6 @@ Data:
     Flags:
     - Public
     Data: 1
-- Key: 2
-  Value:
-    MutagenObjectType: PackageDataObjectList
-    Name: Find Results
-    Flags: []
-    Data: 8000
 - Key: 6
   Value:
     MutagenObjectType: PackageDataBool

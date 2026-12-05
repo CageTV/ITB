@@ -1,5 +1,9 @@
 FormKey: 000E68:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_ChaurusYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -21, -65, 0
   Second: 21, 65, 66
@@ -22,14 +26,12 @@ Factions:
 DeathItem: 03ADA1:Skyrim.esm
 Voice: 01F152:Skyrim.esm
 Race: 0131EB:Skyrim.esm
-Height: 0.55
 WornArmor: 058E2A:Skyrim.esm
 AttackRace: 0131EB:Skyrim.esm
 AIData:
-  Aggression: Unaggressive
-  Confidence: Cowardly
   EnergyLevel: 100
-  Assistance: HelpsNobody
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 044CCA:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -115,13 +117,12 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 05A832:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 50
 SoundLevel: Normal
 Sound:
   MutagenObjectType: NpcInheritSound
   InheritsSoundsFrom: 05C305:Skyrim.esm
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 000877:ITB_Wildlife.esp
 TextureLighting: '#007F7F7F'
 MajorFlags:

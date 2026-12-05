@@ -52,8 +52,6 @@ Regions:
 - 01EF70:Dragonborn.esm
 - 028649:Dragonborn.esm
 - 0374BC:Dragonborn.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 001398:ITB_Wildlife.esp
@@ -61,3 +59,5 @@ Temporary:
   Placement:
     Position: 33483, 41746, 2644
     Rotation: 0, 0, 0.41000053
+MajorFlags:
+- 0x40000

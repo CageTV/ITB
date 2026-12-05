@@ -3,7 +3,7 @@
 Standalone animal-behaviour plugin for Skyrim Special Edition, part of the Instincts The Beastmaster project. No other mod is required: only the base game, its official add-ons and one Creation Club file (Survival Mode).
 
 ## Status
-Release 0.1.1. The author has tested in game: the ambient birds, herds, wolf packs with pups, young variants, prey that flees, the stagger caps, fire fear, farm animals, snakes, peacocks and turkeys. Other mods that change the same animals or their spawns can conflict with it. Design rules: `SPEC.md`; birds: `BIRDS-SPEC.md`.
+Release 0.1.2. The author has tested in game: the ambient birds, herds, wolf packs with pups, young variants, prey that flees, the stagger caps, fire fear, farm animals, snakes, peacocks and turkeys. Other mods that change the same animals or their spawns can conflict with it. Design rules: `SPEC.md`; birds: `BIRDS-SPEC.md`.
 
 Plugin (`Plugin/ITB Wildlife.esp`; masters: the five official files plus one Creation Club file, Survival Mode):
 - Animals, dragons, atronachs, spriggans, trolls and giants with their full behaviour: races, creatures, schedule packages, factions, spells and skins, and placed spawns. Every animal species has a smaller young variant that follows its mother; wolves hunt in packs with pups.

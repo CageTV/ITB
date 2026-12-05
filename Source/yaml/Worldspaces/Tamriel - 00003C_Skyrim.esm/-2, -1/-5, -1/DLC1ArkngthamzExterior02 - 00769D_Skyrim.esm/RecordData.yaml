@@ -53,8 +53,6 @@ Regions:
 - 0C5856:Skyrim.esm
 - 0C5859:Skyrim.esm
 Location: 004D6D:Dawnguard.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 0014DE:ITB_Wildlife.esp
@@ -75,5 +73,7 @@ Temporary:
   LinkedReferences:
   - Reference: 0014DE:ITB_Wildlife.esp
   Placement:
-    Position: -140122.822, -32055.234, 1178.765
-    Rotation: 0, 0, 2.0000
+    Position: -140122.83, -32055.234, 1178.765
+    Rotation: 0, 0, 2
+MajorFlags:
+- 0x40000

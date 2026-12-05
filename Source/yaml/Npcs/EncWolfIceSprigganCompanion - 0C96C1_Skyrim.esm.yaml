@@ -39,8 +39,8 @@ Voice: 01F6A7:Skyrim.esm
 Template: 023ABF:Skyrim.esm
 Race: 01320A:Skyrim.esm
 ActorEffect:
-- 0B5569:Skyrim.esm
 - 000BAD:ITB_Wildlife.esp
+- 0B5569:Skyrim.esm
 AIData:
   Aggression: VeryAggressive
   Confidence: Foolhardy

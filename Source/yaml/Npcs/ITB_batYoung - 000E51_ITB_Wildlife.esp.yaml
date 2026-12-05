@@ -1,5 +1,9 @@
 FormKey: 000E51:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_batYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -9, 7, 33
   Second: 9, 37, 54
@@ -25,7 +29,6 @@ Factions:
   Fluff: 0x000000
 Voice: 0D78AD:Skyrim.esm
 Race: 0008B6:ITB_Wildlife.esp
-Height: 0.55
 WornArmor: 000C4A:ITB_Wildlife.esp
 AttackRace: 0008B6:ITB_Wildlife.esp
 Items:
@@ -33,10 +36,9 @@ Items:
     Item: 001041:ITB_Wildlife.esp
     Count: 1
 AIData:
-  Aggression: Unaggressive
-  Confidence: Cowardly
   EnergyLevel: 100
-  Assistance: HelpsNobody
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 005206:Dawnguard.esm
 Name:
   TargetLanguage: English
@@ -121,12 +123,9 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 005AA2:Dawnguard.esm
 NAM5: 255
+Height: 0.55
 Weight: 50
 SoundLevel: Normal
-Sound:
-  MutagenObjectType: NpcInheritSound
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 0EB249:Skyrim.esm
 TextureLighting: '#007F7F7F'
 MajorFlags:

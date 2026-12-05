@@ -18,12 +18,6 @@ Configuration:
   SpeedMultiplier: 100
   DispositionBase: 35
 Factions:
-- Faction: 02E894:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 03E095:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 0F1ABC:Skyrim.esm
-  Fluff: 0x000000
 - Faction: 00082C:ITB_Wildlife.esp
   Fluff: 0x000000
 - Faction: 00082E:ITB_Wildlife.esp
@@ -31,6 +25,12 @@ Factions:
 - Faction: 00084B:ITB_Wildlife.esp
   Fluff: 0x000000
 - Faction: 00084D:ITB_Wildlife.esp
+  Fluff: 0x000000
+- Faction: 02E894:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 03E095:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 0F1ABC:Skyrim.esm
   Fluff: 0x000000
 DeathItem: 0D284C:Skyrim.esm
 Race: 0CF89B:Skyrim.esm

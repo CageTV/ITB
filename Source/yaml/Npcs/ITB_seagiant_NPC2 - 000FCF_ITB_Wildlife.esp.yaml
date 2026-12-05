@@ -36,10 +36,10 @@ Items:
     Item: 0284B1:Dragonborn.esm
     Count: 1
 - Item:
-    Item: 0010FC:ITB_Wildlife.esp
+    Item: 000CA3:ITB_Wildlife.esp
     Count: 1
 - Item:
-    Item: 000CA3:ITB_Wildlife.esp
+    Item: 0010FC:ITB_Wildlife.esp
     Count: 1
 AIData:
   Aggression: Aggressive

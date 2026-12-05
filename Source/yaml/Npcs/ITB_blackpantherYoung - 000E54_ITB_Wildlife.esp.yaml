@@ -1,5 +1,9 @@
 FormKey: 000E54:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_blackpantherYoung
+SkyrimMajorRecordFlags:
+- Compressed
 Configuration:
   Flags:
   - AutoCalcStats
@@ -24,14 +28,13 @@ Factions:
   Fluff: 0x000000
 Voice: 01920C:Skyrim.esm
 Race: 0008B8:ITB_Wildlife.esp
-Height: 0.55
 WornArmor: 000C4C:ITB_Wildlife.esp
 AttackRace: 0008B8:ITB_Wildlife.esp
 AIData:
-  Confidence: Cowardly
   EnergyLevel: 50
-  Assistance: HelpsNobody
   Unused: 169
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 0131E6:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -116,13 +119,12 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 01CDE6:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 100
 SoundLevel: Normal
 Sound:
   MutagenObjectType: NpcInheritSound
   InheritsSoundsFrom: 000E7F:ITB_Wildlife.esp
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 095F47:Skyrim.esm
 TextureLighting: '#00808080'
 MajorFlags:

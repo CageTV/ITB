@@ -5,7 +5,7 @@ ModKey: ITB_Wildlife.esp
 GameRelease: SkyrimSE
 ModHeader:
   Stats:
-    Version: 1.7
+    Version: 0.85
   Author: CageTV
   MasterReferences:
   - Master: Skyrim.esm

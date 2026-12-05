@@ -57,8 +57,6 @@ Regions:
 - 06AA6E:Skyrim.esm
 - 0F42EF:Skyrim.esm
 - 0C5859:Skyrim.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 0015A7:ITB_Wildlife.esp
@@ -70,22 +68,22 @@ Temporary:
   Base: 000F5D:ITB_Wildlife.esp
   Placement:
     Position: 71131.73, 86142.76, -7725.888
-    Rotation: 0, -0, 0.70000005
+    Rotation: 0, 0, 0.70000005
 - MutagenObjectType: PlacedNpc
   FormKey: 0015A9:ITB_Wildlife.esp
   Base: 00100E:ITB_Wildlife.esp
   LinkedReferences:
   - Reference: 0015A7:ITB_Wildlife.esp
   Placement:
-    Position: 71628.049, 86322.407, -7775.946
-    Rotation: 0, 0, 1.0000
+    Position: 71628.05, 86322.41, -7775.946
+    Rotation: 0, 0, 1
 - MutagenObjectType: PlacedNpc
   FormKey: 0015AA:ITB_Wildlife.esp
   Base: 00100F:ITB_Wildlife.esp
   LinkedReferences:
   - Reference: 0015A7:ITB_Wildlife.esp
   Placement:
-    Position: 71423.368, 86228.036, -7775.946
+    Position: 71423.37, 86228.04, -7775.946
     Rotation: 0, 0, 2.0472
 - MutagenObjectType: PlacedNpc
   FormKey: 0015AB:ITB_Wildlife.esp
@@ -93,5 +91,7 @@ Temporary:
   LinkedReferences:
   - Reference: 0015A7:ITB_Wildlife.esp
   Placement:
-    Position: 71412.589, 85985.397, -7775.946
+    Position: 71412.586, 85985.4, -7775.946
     Rotation: 0, 0, 4.1472
+MajorFlags:
+- 0x40000

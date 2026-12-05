@@ -1,5 +1,9 @@
 FormKey: 000FE5:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_smilodonYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -15, -55, 0
   Second: 15, 55, 60
@@ -24,7 +28,6 @@ Factions:
   Fluff: 0x000000
 Voice: 01920C:Skyrim.esm
 Race: 000910:ITB_Wildlife.esp
-Height: 0.55
 WornArmor: 000D1C:ITB_Wildlife.esp
 AttackRace: 000910:ITB_Wildlife.esp
 Items:
@@ -35,8 +38,9 @@ Items:
     Item: 06BC04:Skyrim.esm
     Count: 2
 AIData:
-  Confidence: Cowardly
   EnergyLevel: 50
+Packages:
+- 0009B4:ITB_Wildlife.esp
 Class: 0131E6:Skyrim.esm
 Name:
   TargetLanguage: English
@@ -121,12 +125,11 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 01CDE6:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 100
 Sound:
   MutagenObjectType: NpcInheritSound
   InheritsSoundsFrom: 017F39:Skyrim.esm
-Packages:
-- 0009B4:ITB_Wildlife.esp
 DefaultPackageList: 095F47:Skyrim.esm
 TextureLighting: '#00808080'
 MajorFlags:

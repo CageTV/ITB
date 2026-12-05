@@ -30,8 +30,6 @@ Race: 0131FD:Skyrim.esm
 WornArmor: 08650D:Skyrim.esm
 AttackRace: 0131FD:Skyrim.esm
 AIData:
-  Aggression: Unaggressive
-  Confidence: Cowardly
   EnergyLevel: 50
   AggroRadiusBehavior: True
   Attack: 900

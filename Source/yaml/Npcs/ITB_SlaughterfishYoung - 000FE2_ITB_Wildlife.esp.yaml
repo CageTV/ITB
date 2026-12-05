@@ -1,5 +1,9 @@
 FormKey: 000FE2:ITB_Wildlife.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
 EditorID: ITB_SlaughterfishYoung
+SkyrimMajorRecordFlags:
+- Compressed
 ObjectBounds:
   First: -19, -19, 0
   Second: 19, 19, 12
@@ -23,13 +27,9 @@ Factions:
 DeathItem: 03AD9A:Skyrim.esm
 Voice: 041FBB:Skyrim.esm
 Race: 013203:Skyrim.esm
-Height: 0.55
 AttackRace: 013203:Skyrim.esm
 AIData:
-  Aggression: Unaggressive
-  Confidence: Cowardly
   EnergyLevel: 50
-  Assistance: HelpsNobody
 Packages:
 - 0009B4:ITB_Wildlife.esp
 - 0DA751:Skyrim.esm
@@ -120,6 +120,7 @@ PlayerSkills:
   GearedUpWeapons: 1
 CombatStyle: 041445:Skyrim.esm
 NAM5: 255
+Height: 0.55
 Weight: 50
 SoundLevel: Normal
 DefaultPackageList: 00089D:ITB_Wildlife.esp

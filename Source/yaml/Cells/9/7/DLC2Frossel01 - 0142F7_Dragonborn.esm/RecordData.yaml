@@ -46,8 +46,6 @@ AcousticSpace: 02B3AE:Skyrim.esm
 EncounterZone: 0142A7:Dragonborn.esm
 Music: 05228A:Skyrim.esm
 ImageSpace: 000167:Skyrim.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 001364:ITB_Wildlife.esp
@@ -55,3 +53,5 @@ Temporary:
   Placement:
     Position: -604.13367, -6819.75, -1774.545
     Rotation: 0, 0, 3.4831884
+MajorFlags:
+- 0x40000

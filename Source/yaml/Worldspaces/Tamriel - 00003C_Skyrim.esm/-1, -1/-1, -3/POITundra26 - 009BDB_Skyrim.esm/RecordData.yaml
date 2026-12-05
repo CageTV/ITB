@@ -56,8 +56,6 @@ Regions:
 - 05FD66:Skyrim.esm
 - 06C1DB:Skyrim.esm
 - 0C5859:Skyrim.esm
-MajorFlags:
-- 0x40000
 Temporary:
 - MutagenObjectType: PlacedNpc
   FormKey: 0013D8:ITB_Wildlife.esp
@@ -65,3 +63,5 @@ Temporary:
   Placement:
     Position: -29726.057, -68854.234, 1195.2151
     Rotation: 0, 0, 5.6831865
+MajorFlags:
+- 0x40000

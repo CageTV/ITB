@@ -18,17 +18,17 @@ Configuration:
   DispositionBase: 35
   HealthOffset: -20
 Factions:
-- Faction: 02E894:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 03E095:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 0F1ABC:Skyrim.esm
-  Fluff: 0x000000
 - Faction: 000831:ITB_Wildlife.esp
   Fluff: 0x000000
 - Faction: 00084B:ITB_Wildlife.esp
   Fluff: 0x000000
 - Faction: 00084D:ITB_Wildlife.esp
+  Fluff: 0x000000
+- Faction: 02E894:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 03E095:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 0F1ABC:Skyrim.esm
   Fluff: 0x000000
 Voice: 001054:ITB_Wildlife.esp
 Race: 0131ED:Skyrim.esm
