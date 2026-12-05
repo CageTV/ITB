@@ -18,11 +18,6 @@ Configuration:
     Level: 1
   SpeedMultiplier: 100
   DispositionBase: 35
-Factions:
-- Faction: 02E894:Skyrim.esm
-  Fluff: 0x000000
-- Faction: 0B2849:Skyrim.esm
-  Fluff: 0x000000
 Voice: 041FBB:Skyrim.esm
 Race: 001647:ITB_Wildlife.esp
 AttackRace: 001647:ITB_Wildlife.esp
