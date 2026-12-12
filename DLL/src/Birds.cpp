@@ -6,6 +6,7 @@
  */
 #include "PCH.h"
 #include "Birds.h"
+#include "User.h"
 
 #include <array>
 #include <optional>
@@ -115,6 +116,9 @@ namespace Birds
 
 		Config                           g_cfg;
 		std::atomic<bool>                g_run{ false };
+		std::atomic<bool>                g_userOn{ true };     // the menu switch (birds.json "enabled" and user.json decide the start value)
+		std::atomic<bool>                g_parkNow{ false };   // set by the menu: the next settled tick parks every bird
+		std::atomic<int>                 g_count{ 0 };         // birds in the world, for the menu
 		std::mt19937                     g_rng{ std::random_device{}() };
 		std::vector<Perch>               g_perches;
 		std::vector<Bird>                g_birds;
@@ -1279,6 +1283,20 @@ namespace Birds
 				return;
 			}
 			FlushPending(a_dt);
+			if (!g_userOn.load() || g_parkNow.exchange(false)) {
+				// switched off in the menu (or "park now"): every bird is disabled and kept for reuse, none is deleted, nothing new spawns
+				for (auto& b : g_birds) {
+					if (auto r = b.ref.get(); r && !r->IsDeleted()) {
+						Retire(r.get());
+					}
+				}
+				g_birds.clear();
+				g_count = 0;
+				g_lastCell = 0;  // so that switching back on scans the perches again
+				if (!g_userOn.load()) {
+					return;
+				}
+			}
 			const float hour = cal->GetHour();
 			const bool  night = !(hour >= g_cfg.dayStart && hour < g_cfg.dayEnd);
 
@@ -1293,6 +1311,7 @@ namespace Birds
 				SweepOrphans(player);
 			}
 			UpdateBirds(player, a_dt, night);
+			g_count = static_cast<int>(g_birds.size());
 			static float s_sinceCombatLog = 0.0f;
 			s_sinceCombatLog += a_dt;
 			if (s_sinceCombatLog >= 2.0f) {
@@ -1320,8 +1339,45 @@ namespace Birds
 		}
 	}
 
+	namespace
+	{
+		// Opening the console is how `coc` and other teleports start. Moving to another cell frees the actors of the old one; a bird in flight
+		// was the one the movement code of the engine still pointed at (crash +07964F2, 2026-12-11: coc with the birds on crashed, the same coc
+		// with them off did not). So every bird is parked the moment the console opens, long before the command is typed.
+		class ConsoleSink : public RE::BSTEventSink<RE::MenuOpenCloseEvent>
+		{
+		public:
+			RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* a_event, RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override
+			{
+				if (a_event && a_event->opening && a_event->menuName == RE::Console::MENU_NAME && !g_birds.empty()) {
+					int n = 0;
+					for (auto& b : g_birds) {
+						if (auto r = b.ref.get(); r && !r->IsDeleted()) {
+							Retire(r.get());
+							++n;
+						}
+					}
+					g_birds.clear();
+					g_count = 0;
+					g_lastCell = 0;
+					g_sinceLoad = 0.0f;  // they come back only after the world has settled again
+					SKSE::log::info("birds: console opened, {} bird(s) parked", n);
+				}
+				return RE::BSEventNotifyControl::kContinue;
+			}
+		};
+		ConsoleSink g_consoleSink;
+	}
+
 	void OnGameLoaded()
 	{
+		static bool s_sink = false;
+		if (!s_sink) {
+			if (auto* ui = RE::UI::GetSingleton()) {
+				ui->AddEventSink<RE::MenuOpenCloseEvent>(&g_consoleSink);
+				s_sink = true;
+			}
+		}
 		if (g_cfg.species.empty()) {
 			return;
 		}
@@ -1341,15 +1397,32 @@ namespace Birds
 		});
 	}
 
+	bool Available() { return !g_cfg.species.empty() && g_cfg.maxBirds > 0; }
+	bool Enabled() { return g_userOn.load(); }
+	int  Count() { return g_count.load(); }
+	void ParkAll() { g_parkNow = true; }
+
+	void SetEnabled(bool a_on)
+	{
+		g_userOn = a_on;
+		User::Set("birds", a_on);
+		SKSE::log::info("birds: switched {} in the menu", a_on ? "on" : "off");
+	}
+
 	void Init()
 	{
 		Load();
-		if (!g_cfg.enabled || g_cfg.species.empty() || g_cfg.maxBirds <= 0) {
+		if (const auto u = User::Get("birds")) {
+			g_cfg.enabled = *u && !g_cfg.species.empty();  // the menu's choice wins over birds.json, unless there is nothing to run
+		}
+		g_userOn = g_cfg.enabled;
+		if (g_cfg.species.empty() || g_cfg.maxBirds <= 0) {
 			SKSE::log::info("birds: not started");
 			return;
 		}
+		// The loop runs even while the birds are off, so that switching them on in the menu needs no restart.
 		g_run = true;
 		std::thread(Loop).detach();
-		SKSE::log::info("birds: started");
+		SKSE::log::info("birds: started ({})", g_userOn.load() ? "on" : "off");
 	}
 }

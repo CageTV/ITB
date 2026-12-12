@@ -6,6 +6,7 @@
  */
 #include "PCH.h"
 #include "Spawner.h"
+#include "User.h"
 
 #include <nlohmann/json.hpp>
 
@@ -54,6 +55,7 @@ namespace Spawner
 
 		Config             g_cfg;
 		std::atomic<bool>  g_run{ false };
+		std::atomic<bool>  g_userOn{ true };  // the menu switch
 		std::mt19937       g_rng{ std::random_device{}() };
 
 		std::filesystem::path ConfigPath()
@@ -280,6 +282,9 @@ namespace Spawner
 				return;
 			}
 			FlushPending();
+			if (!g_userOn.load()) {
+				return;
+			}
 			// never spawn while the player is indoors (caves, dungeons, the Helgen start)
 			if (player->GetParentCell()->IsInteriorCell()) {
 				return;
@@ -346,15 +351,29 @@ namespace Spawner
 		}
 	}
 
+	bool Available() { return !g_cfg.points.empty(); }
+	bool Enabled() { return g_userOn.load(); }
+
+	void SetEnabled(bool a_on)
+	{
+		g_userOn = a_on;
+		User::Set("spawner", a_on);
+		SKSE::log::info("spawner: switched {} in the menu", a_on ? "on" : "off");
+	}
+
 	void Init()
 	{
 		Load();
-		if (!g_cfg.enabled || g_cfg.points.empty()) {
+		if (const auto u = User::Get("spawner")) {
+			g_cfg.enabled = *u;
+		}
+		g_userOn = g_cfg.enabled;
+		if (g_cfg.points.empty()) {
 			SKSE::log::info("spawner not started");
 			return;
 		}
 		g_run = true;
 		std::thread(Loop).detach();
-		SKSE::log::info("spawner started");
+		SKSE::log::info("spawner started ({})", g_userOn.load() ? "on" : "off");
 	}
 }

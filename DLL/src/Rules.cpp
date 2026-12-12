@@ -7,6 +7,9 @@
 #include "PCH.h"
 #include "Rules.h"
 
+#include <algorithm>
+#include <set>
+
 #include <nlohmann/json.hpp>
 
 #ifdef AddForm
@@ -28,6 +31,74 @@ namespace Rules
 		std::filesystem::path ConfigPath()
 		{
 			return std::filesystem::path("Data/SKSE/Plugins/ITBWildlife/rules.json");
+		}
+
+		Report               g_report;
+		std::set<RE::FormID> g_seenAnimals, g_seenRaces;  // each animal / race counted once, whichever rules touch it
+
+		std::string FileName(const RE::TESFile* a_f) { return a_f ? std::string(a_f->GetFilename()) : std::string(); }
+
+		bool Lower(const std::string& a_s, const char* a_prefix)
+		{
+			std::string l = a_s;
+			std::transform(l.begin(), l.end(), l.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+			return l.rfind(a_prefix, 0) == 0;
+		}
+
+		bool IsOurs(const std::string& a_n) { return Lower(a_n, "itb wildlife"); }
+
+		bool IsOfficial(const std::string& a_n)
+		{
+			return Lower(a_n, "skyrim.esm") || Lower(a_n, "update.esm") || Lower(a_n, "dawnguard.esm") || Lower(a_n, "hearthfires.esm") ||
+			       Lower(a_n, "dragonborn.esm") || Lower(a_n, "cc");
+		}
+
+		// Files that define / last change a record, in load order (first = origin, last = winner).
+		void Sources(const RE::TESForm* a_f, std::vector<std::string>& a_out)
+		{
+			a_out.clear();
+			if (a_f && a_f->sourceFiles.array) {
+				for (const auto* f : *a_f->sourceFiles.array) {
+					a_out.push_back(FileName(f));
+				}
+			}
+		}
+
+		// One animal that a rule edits: whose animal is it, and does a later plugin overwrite what ITB Wildlife.esp says?
+		void NoteAnimal(const RE::TESForm* a_npc)
+		{
+			if (!a_npc || !g_seenAnimals.insert(a_npc->GetFormID()).second) {
+				return;
+			}
+			std::vector<std::string> src;
+			Sources(a_npc, src);
+			if (src.empty()) {
+				return;
+			}
+			if (!IsOfficial(src.front()) && !IsOurs(src.front())) {
+				++g_report.foreignAnimals[src.front()];
+			}
+			bool ours = false;
+			for (const auto& n : src) {
+				ours = ours || IsOurs(n);
+			}
+			if (ours && !IsOurs(src.back())) {
+				++g_report.overwrittenBy[src.back()];
+			}
+		}
+
+		void NoteRace(const RE::TESRace* a_race)
+		{
+			if (!a_race || !g_seenRaces.insert(a_race->GetFormID()).second) {
+				return;
+			}
+			std::vector<std::string> src;
+			Sources(a_race, src);
+			for (std::size_t i = 1; i < src.size(); ++i) {
+				if (!IsOfficial(src[i]) && !IsOurs(src[i])) {
+					++g_report.raceEditedBy[src[i]];
+				}
+			}
 		}
 
 		RE::TESForm* Find(const std::string& a_ref)
@@ -69,6 +140,7 @@ namespace Rules
 					++t.missing;
 					continue;
 				}
+				NoteRace(race);
 				rules.push_back({ race, list, 0, r.value("_name", "") });
 			}
 			if (rules.empty()) {
@@ -92,6 +164,7 @@ namespace Rules
 						++skippedUnique;
 						break;
 					}
+					NoteAnimal(npc);
 					if (npc->defaultPackList == r.list) {
 						++t.already;
 						break;
@@ -121,6 +194,7 @@ namespace Rules
 					++t.missing;
 					continue;
 				}
+				NoteRace(race);
 				const auto aggr = static_cast<RE::ACTOR_AGGRESSION>(r.value("aggression", 0));
 				const auto conf = static_cast<RE::ACTOR_CONFIDENCE>(r.value("confidence", 0));
 				const auto assi = static_cast<RE::ACTOR_ASSISTANCE>(r.value("assistance", 0));
@@ -131,6 +205,7 @@ namespace Rules
 					if (!npc || npc->race != race || npc->IsUnique()) {
 						continue;
 					}
+					NoteAnimal(npc);
 					const bool radiusOk = !setRadius || npc->aiData.aggroRadiusBehaviour == radiusOn;
 					if (npc->GetAggressionLevel() == aggr && npc->GetConfidenceLevel() == conf && npc->GetAssistanceLevel() == assi && radiusOk) {
 						++t.already;
@@ -161,6 +236,7 @@ namespace Rules
 					++t.missing;
 					continue;
 				}
+				NoteRace(race);
 				int n = 0;
 				for (auto& entry : race->attackDataMap->attackDataMap) {
 					auto* atk = entry.second.get();
@@ -285,6 +361,8 @@ namespace Rules
 		}
 	}
 
+	const Report& GetReport() { return g_report; }
+
 	void Apply()
 	{
 		const auto j = Load();
@@ -319,6 +397,11 @@ namespace Rules
 			++t.rules;
 			PackageListByRace(j["package_list_by_race"], t);
 		}
+		g_report.ran = true;
+		g_report.ruleSets = t.rules;
+		g_report.changed = t.changed;
+		g_report.already = t.already;
+		g_report.missing = t.missing;
 		SKSE::log::info("rules: {} rule sets, {} changes applied, {} already in place, {} references missing", t.rules, t.changed, t.already, t.missing);
 	}
 }

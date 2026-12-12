@@ -13,4 +13,12 @@ namespace Birds
 	void Init();
 	// Removes birds left in the world by an earlier session (dynamic references of our bird species).
 	void OnGameLoaded();
+
+	// The in-game menu: birds on or off while playing. Off parks every bird (disabled, kept for reuse, never deleted) and spawns no more;
+	// on starts them again. The choice is kept in user.json. Safe to call from any thread.
+	bool Available();  // birds.json lists species, so the switch means something
+	bool Enabled();
+	void SetEnabled(bool a_on);
+	int  Count();      // birds in the world now (as of the last tick)
+	void ParkAll();    // park every bird now, whatever the switch says
 }

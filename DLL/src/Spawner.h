@@ -10,4 +10,9 @@ namespace Spawner
 {
 	// Reads Data/SKSE/Plugins/ITBWildlife/points.json and starts the spawn tick.
 	void Init();
+
+	// The in-game menu: spawn points on or off. Off spawns nothing new; animals already out stay. Kept in user.json.
+	bool Available();
+	bool Enabled();
+	void SetEnabled(bool a_on);
 }

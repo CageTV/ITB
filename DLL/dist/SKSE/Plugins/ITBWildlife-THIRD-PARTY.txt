@@ -3,7 +3,7 @@ ITBWildlife.dll third-party notices
 
 ITBWildlife.dll is built with the libraries below. Their notices are reproduced here as their licences ask.
 The licence of the DLL itself is in ITBWildlife-LICENSE.txt, and its source code is a separate download
-(ITBWildlife-0.1.0-source.zip, also in the repository under DLL/): https://github.com/CageTV/ITB
+(ITBWildlife-0.1.10-source.zip, also in the repository under DLL/): https://github.com/CageTV/ITB
 
 -----------------------------------------------------------------------------
 CommonLibSSE-NG (alandtse fork), used in the current DLL (Skyrim SE/AE 1.6.1170 and newer) - https://github.com/alandtse/CommonLibSSE-NG
@@ -38,6 +38,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-----------------------------------------------------------------------------
+SKSE Menu Framework 3 SDK header (SKSEMenuFramework.h)
+-----------------------------------------------------------------------------
+Included unmodified, under its own terms, in the source code of both DLLs. It is only the header that lets the DLL
+add its "ITB Wildlife" page to the SKSE Menu Framework mod; the framework itself is a separate mod and is not
+included. Without it installed, the DLL works the same and the page is simply not there.
 
 -----------------------------------------------------------------------------
 nlohmann/json - https://github.com/nlohmann/json

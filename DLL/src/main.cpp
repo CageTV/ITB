@@ -9,6 +9,8 @@
 #include "Spawner.h"
 #include "Birds.h"
 #include "Flee.h"
+#include "Menu.h"
+#include "User.h"
 
 namespace
 {
@@ -47,6 +49,14 @@ namespace
 			} catch (const std::exception& e) {
 				SKSE::log::error("birds failed: {}", e.what());
 			}
+			if (const auto u = User::Get("flee")) {
+				Flee::Settings::GetSingleton()->bEnabled = *u;
+			}
+			try {
+				Menu::Register();
+			} catch (const std::exception& e) {
+				SKSE::log::error("menu failed: {}", e.what());
+			}
 			// fear of torches and fire: checked twice a second from a worker thread that posts one-shot game-thread tasks
 			std::thread([]() {
 				while (true) {
@@ -62,7 +72,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	SKSE::log::info("ITBWildlife 0.1.3, game {}", REL::Module::get().version().string());
+	SKSE::log::info("ITBWildlife 0.1.10, game {}", REL::Module::get().version().string());
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	return true;
 }
