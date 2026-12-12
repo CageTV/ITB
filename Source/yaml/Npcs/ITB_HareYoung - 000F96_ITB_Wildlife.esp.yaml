@@ -15,7 +15,7 @@ Configuration:
     Level: 1
   SpeedMultiplier: 150
   DispositionBase: 35
-  HealthOffset: -40
+  HealthOffset: 0
 Factions:
 - Faction: 000826:ITB_Wildlife.esp
   Fluff: 0x000000

@@ -18,7 +18,7 @@ Configuration:
     Level: 1
   SpeedMultiplier: 250
   DispositionBase: 35
-  HealthOffset: -40
+  HealthOffset: -5
 Factions:
 - Faction: 000013:Skyrim.esm
   Fluff: 0x000000

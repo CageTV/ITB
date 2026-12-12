@@ -12,9 +12,10 @@ Configuration:
     Level: 1
   SpeedMultiplier: 100
   DispositionBase: 35
-  HealthOffset: -40
+  HealthOffset: -2
 Voice: 009400:Dawnguard.esm
 Race: 109C7C:Skyrim.esm
+WornArmor: 000CC7:ITB_Wildlife.esp
 AttackRace: 109C7C:Skyrim.esm
 AIData:
   EnergyLevel: 50
