@@ -8,7 +8,7 @@
 
 namespace Menu
 {
-	inline constexpr const char* kVersion = "0.1.10";
+	inline constexpr const char* kVersion = "0.1.11";
 
 	// Adds the "ITB Wildlife" page to SKSE Menu Framework (a no-op, with one log line, when that mod is not installed).
 	void Register();

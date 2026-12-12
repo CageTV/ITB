@@ -6,6 +6,7 @@
  */
 #include "PCH.h"
 #include "Birds.h"
+#include "Spawner.h"
 #include "User.h"
 
 #include <array>
@@ -1349,6 +1350,9 @@ namespace Birds
 		public:
 			RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* a_event, RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override
 			{
+				if (a_event && a_event->opening && a_event->menuName == RE::Console::MENU_NAME) {
+					Spawner::OnConsoleOpened();
+				}
 				if (a_event && a_event->opening && a_event->menuName == RE::Console::MENU_NAME && !g_birds.empty()) {
 					int n = 0;
 					for (auto& b : g_birds) {

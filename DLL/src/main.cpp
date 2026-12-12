@@ -72,7 +72,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	SKSE::log::info("ITBWildlife 0.1.10, game {}", REL::Module::get().version().string());
+	SKSE::log::info("ITBWildlife 0.1.11, game {}", REL::Module::get().version().string());
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	return true;
 }

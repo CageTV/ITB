@@ -15,4 +15,6 @@ namespace Spawner
 	bool Available();
 	bool Enabled();
 	void SetEnabled(bool a_on);
+	// The console was opened (a teleport such as `coc` may follow): hide every animal this module spawned.
+	void OnConsoleOpened();
 }

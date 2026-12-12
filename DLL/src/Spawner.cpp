@@ -186,9 +186,17 @@ namespace Spawner
 			return pick->As<RE::TESBoundObject>();
 		}
 
-		// Removing a live actor in the same frame crashed in its movement controller (2026-11-17):
-		// disable now, delete one tick later when its 3D and AI are gone.
-		std::vector<RE::ObjectRefHandle> g_pendingDelete;
+		// Removing a live actor crashed the movement code of the engine (2026-11-17, and again 2026-12-11 with a "Sewer Rat"): the movement
+		// controller keeps a raw pointer to the actor on a job thread. So an animal is only disabled at first, and deleted much later, one at a
+		// time, and only when SafeToDelete says nothing in the engine can still be using it (same rule as the birds).
+		struct Pending
+		{
+			RE::ObjectRefHandle h;
+			float               waited{ 0.0f };
+			float               ttl{ 4.0f };
+		};
+		std::vector<Pending> g_pendingDelete;
+		float                g_settle{ 0.0f };  // seconds since the world last settled; nothing is touched until it is 25 s
 
 		void Retire(RE::TESObjectREFR* a_ref)
 		{
@@ -196,17 +204,68 @@ namespace Spawner
 				return;
 			}
 			a_ref->Disable();
-			g_pendingDelete.push_back(a_ref->GetHandle());
+			g_pendingDelete.push_back({ a_ref->GetHandle() });
 		}
 
-		void FlushPending()
+		bool SafeToDelete(RE::TESObjectREFR* a_ref, const char*& a_why)
 		{
-			for (auto& h : g_pendingDelete) {
-				if (auto r = h.get()) {
-					r->SetDelete(true);
+			if (!a_ref->IsDisabled()) {
+				a_why = "still enabled";
+				return false;
+			}
+			if (a_ref->Is3DLoaded()) {
+				a_why = "3D still loaded";
+				return false;
+			}
+			if (auto* actor = a_ref->As<RE::Actor>()) {
+				auto* proc = actor->GetActorRuntimeData().currentProcess;
+				if (proc && (proc->InHighProcess() || proc->InMiddleHighProcess())) {
+					a_why = "still in the high AI process";
+					return false;
 				}
 			}
-			g_pendingDelete.clear();
+			return true;
+		}
+
+		// One deletion per call, and only of an animal that is safe to delete; one that is not safe within two minutes stays disabled
+		// (a few disabled actors in the save are harmless, a crash is not).
+		void FlushPending(float a_dt)
+		{
+			static float s_sinceDelete = 100.0f;
+			s_sinceDelete += a_dt;
+			for (auto it = g_pendingDelete.begin(); it != g_pendingDelete.end();) {
+				it->ttl -= a_dt;
+				it->waited += a_dt;
+				if (it->ttl > 0.0f) {
+					++it;
+					continue;
+				}
+				auto r = it->h.get();
+				if (!r || r->IsDeleted()) {
+					it = g_pendingDelete.erase(it);
+					continue;
+				}
+				const char* why = "";
+				if (s_sinceDelete < 3.0f) {
+					++it;
+					continue;
+				}
+				if (!SafeToDelete(r.get(), why)) {
+					if (it->waited > 120.0f) {
+						SKSE::log::warn("spawner: {:X} was never safe to delete ({}), left disabled", r->GetFormID(), why);
+						it = g_pendingDelete.erase(it);
+					} else {
+						it->ttl = 1.0f;
+						++it;
+					}
+					continue;
+				}
+				SKSE::log::info("spawner: deleting {:X} (queued {:.0f} s ago)", r->GetFormID(), it->waited);
+				r->SetDelete(true);
+				s_sinceDelete = 0.0f;
+				it = g_pendingDelete.erase(it);
+				break;
+			}
 		}
 
 		void DespawnAll(Point& a_pt, const char* a_why)
@@ -278,15 +337,28 @@ namespace Spawner
 			auto* player = RE::PlayerCharacter::GetSingleton();
 			auto* cal = RE::Calendar::GetSingleton();
 			auto* ui = RE::UI::GetSingleton();
-			if (!player || !cal || !player->Is3DLoaded() || !player->GetParentCell() || (ui && ui->GameIsPaused())) {
+			if (!player || !cal) {
 				return;
 			}
-			FlushPending();
+			if (!player->Is3DLoaded() || !player->GetParentCell()) {
+				g_settle = 0.0f;  // a loading screen: the world has to settle again before anything is touched
+				return;
+			}
+			if (ui && ui->GameIsPaused()) {
+				return;
+			}
+			// never spawn while the player is indoors (caves, dungeons, the Helgen start); the settle clock starts again, so that stepping back
+			// outside waits as long as a game load (removing actors while a cell loads or unloads crashed the movement code)
+			if (player->GetParentCell()->IsInteriorCell() || !player->GetWorldspace()) {
+				g_settle = 0.0f;
+				return;
+			}
+			g_settle += g_cfg.tickSeconds;
+			if (g_settle < 25.0f) {
+				return;
+			}
+			FlushPending(g_cfg.tickSeconds);
 			if (!g_userOn.load()) {
-				return;
-			}
-			// never spawn while the player is indoors (caves, dungeons, the Helgen start)
-			if (player->GetParentCell()->IsInteriorCell()) {
 				return;
 			}
 			const float hour = cal->GetHour();
@@ -348,6 +420,26 @@ namespace Spawner
 					tasks->AddTask([] { Tick(); });
 				}
 			}
+		}
+	}
+
+	// Called when the console opens (how `coc` and other teleports start): every animal ITB spawned is hidden now, before the cell it is in
+	// is unloaded. They are deleted later when that is safe, and the points spawn new ones once the world has settled again.
+	void OnConsoleOpened()
+	{
+		int n = 0;
+		for (auto& pt : g_cfg.points) {
+			for (auto& h : pt.alive) {
+				if (auto r = h.get(); r && !r->IsDeleted()) {
+					Retire(r.get());
+					++n;
+				}
+			}
+			pt.alive.clear();
+		}
+		g_settle = 0.0f;
+		if (n > 0) {
+			SKSE::log::info("spawner: console opened, {} animal(s) hidden", n);
 		}
 	}
 

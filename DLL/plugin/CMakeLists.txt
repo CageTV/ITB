@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 # ITBWildlife.dll for Skyrim VR and 1.6.1130 and older: CharmedBaryon's CommonLibSSE-NG through vcpkg, the same sources as the SE/AE build in ../ng.cmake.
-project(ITBWildlife VERSION 0.1.10 LANGUAGES CXX)
+project(ITBWildlife VERSION 0.1.11 LANGUAGES CXX)
 
 find_package(CommonLibSSE CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
