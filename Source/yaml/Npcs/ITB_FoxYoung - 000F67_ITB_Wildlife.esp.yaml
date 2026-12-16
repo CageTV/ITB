@@ -13,7 +13,7 @@ Configuration:
   SpeedMultiplier: 100
   DispositionBase: 35
   HealthOffset: -2
-Voice: 009400:Dawnguard.esm
+Voice: 10F677:Skyrim.esm
 Race: 109C7C:Skyrim.esm
 WornArmor: 000CC7:ITB_Wildlife.esp
 AttackRace: 109C7C:Skyrim.esm
@@ -107,12 +107,8 @@ Height: 0.55
 Weight: 50
 SoundLevel: Normal
 Sound:
-  MutagenObjectType: NpcSoundTypes
-  Types:
-  - Type: Hit
-    Sounds:
-    - Sound: 000C12:ITB_Wildlife.esp
-      SoundChance: 100
+  MutagenObjectType: NpcInheritSound
+  InheritsSoundsFrom: 0829B3:Skyrim.esm
 TextureLighting: '#00808080'
 MajorFlags:
 - 0x40000
